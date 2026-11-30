@@ -13,8 +13,7 @@
 :root{--purple:#6761FF;--lemon:#CEFF5F;--ink:#2E2A34;--cream:#FDF7E7;--mut:#5E5A66;--line:#E6DECB;--ink-2:#3A3542;--bad:#B3261E;--ff:"DIN Next LT Arabic","OP Tajawal","Tajawal","Segoe UI",Tahoma,sans-serif;--e:cubic-bezier(.2,.8,.2,1);--eb:cubic-bezier(.34,1.56,.64,1);--grid:clamp(44px,4.6vw,68px)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;overflow-x:clip}
-body{font-family:var(--ff);background-color:var(--cream);color:var(--ink);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;
-  background-image:linear-gradient(to right,rgba(46,42,52,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(46,42,52,.045) 1px,transparent 1px);background-size:var(--grid) var(--grid);background-position:center top}
+body{font-family:var(--ff);background-color:var(--cream);color:var(--ink);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}input{font:inherit;color:inherit}
 svg{display:block}.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:8px}
