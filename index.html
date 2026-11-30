@@ -925,6 +925,16 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
   .hero-v{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 93%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 93%,transparent),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
   .about{padding-top:72px}
 }
+
+/* ================= جولة 18: مراجعة بالعين على كروم ================= */
+/* الشاشات الكبيرة: العنوان يفضل 3 سطور (كان بينزل 4 على 1920 ويزق الهيرو لتحت) */
+@media (min-width:861px){.hero-t{width:min(640px,48%)}.hero h1{font-size:clamp(38px,min(5vw,8.2vh),80px)}.hero p.sub{max-width:540px}}
+@media (min-width:861px) and (max-height:800px){.hero h1{font-size:clamp(36px,min(5vw,8vh),80px)}}
+/* كارت التسويق: الخطوط توصل للشرايح في الكروت العريضة، والشرايح ماتركبش على الرابط في الموبايلات الضيقة */
+@media (max-width:640px){
+  .fv2 .lk{right:5%;height:36px;margin-top:-18px;padding:0 11px;font-size:11.5px;line-height:37px}
+  .fv2 .ch{left:5%;height:32px;padding:0 9px;font-size:12px;line-height:33px;gap:5px}.fv2 .ch .bi{width:14px;height:14px}
+}
 </style>
 </head>
 <body>
@@ -1131,7 +1141,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
   <div class="fgrid">
     <article class="fc i" data-r><div class="fv fv1 mg" data-mg aria-hidden="true"><div class="bt">ادفع الآن</div><span class="tp"></span><div class="okk"><i><svg viewBox="0 0 30 30"><path d="M7 15.500l5.500 5.500L23 9.500" pathLength="1"/></svg></i>تم الدفع</div></div>
       <h3>الدفع الإلكتروني</h3><p>وفّر لعملائك تجربة دفع سهلة ومباشرة من صفحتك، دون الحاجة للانتقال لمنصات أو روابط خارجية.</p></article>
-    <article class="fc c" data-r style="--d:1"><div class="fv fv2 mg" data-mg aria-hidden="true"><svg viewBox="0 0 300 210" preserveAspectRatio="none"><path d="M190 105 C140 105 150 40 96 40"/><path d="M190 105 H96"/><path d="M190 105 C140 105 150 170 96 170"/></svg><span class="lk">opage.sa/yourname</span><span class="ch"><img class="bi" src="assets/soc-tiktok.svg" alt="">رابط البايو</span><span class="ch"><img class="bi" src="assets/soc-ig.svg" alt="">الستوري</span><span class="ch"><img class="bi" src="assets/soc-wa.svg" alt="">الرسائل</span></div>
+    <article class="fc c" data-r style="--d:1"><div class="fv fv2 mg" data-mg aria-hidden="true"><svg viewBox="0 0 300 210" preserveAspectRatio="none"><path d="M215 105 C150 105 160 40 40 40"/><path d="M215 105 H40"/><path d="M215 105 C150 105 160 170 40 170"/></svg><span class="lk">opage.sa/yourname</span><span class="ch"><img class="bi" src="assets/soc-tiktok.svg" alt="">رابط البايو</span><span class="ch"><img class="bi" src="assets/soc-ig.svg" alt="">الستوري</span><span class="ch"><img class="bi" src="assets/soc-wa.svg" alt="">الرسائل</span></div>
       <h3>التسويق</h3><p>اجمع منتجاتك وخدماتك في رابط واحد، وشاركه عبر قنواتك التسويقية للوصول إلى جمهورك وتحويل اهتمامهم إلى فرص بيع.</p></article>
     <article class="fc wh" data-r style="--d:2"><div class="fv fv3 mg" data-mg aria-hidden="true"><u style="--h:34%"></u><u style="--h:48%"></u><u style="--h:42%"></u><u style="--h:66%"></u><u class="h" style="--h:88%"></u><u style="--h:74%"></u><svg viewBox="0 0 300 210" preserveAspectRatio="none"><polyline points="30,150 78,122 126,134 174,86 222,44 270,70" pathLength="1"/></svg></div>
       <h3>التقارير والتحليلات</h3><p>تابع أداء مبيعاتك ومنتجاتك من لوحة تحكم موحّدة، واستفيد من البيانات لفهم نشاطك التجاري واتخاذ قرارات مدروسة.</p></article>
@@ -1445,7 +1455,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
     })();
     var steps=$$('.hw-s',how), rail=$('#hwRail'), cur=-1, k=(parseFloat(how.style.getPropertyValue('--hs'))||1)*1.02;
     function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)})}
-    var px=function(i,el){var v=+el.dataset.x*k, r=el.parentNode.getBoundingClientRect(), c=r.left+r.width/2; return Math.max(8-c,Math.min(W.innerWidth-8-el.offsetWidth-c,v))}, py=function(i,el){return +el.dataset.y*k};
+    var px=function(i,el){var v=+el.dataset.x*k, r=el.parentNode.getBoundingClientRect(), c=r.left+r.width/2; return Math.max(12-c,Math.min(D.documentElement.clientWidth-12-el.offsetWidth-c,v))}, py=function(i,el){return +el.dataset.y*k};
     gsap.set('.hw-share,.hw-toast',{scale:0,opacity:0});
     how.classList.add('sk'); how.style.setProperty('--len',small()?'230svh':'400svh');
     var tl=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:how,start:'top top',end:'bottom bottom',scrub:small()?.4:1,invalidateOnRefresh:true,
