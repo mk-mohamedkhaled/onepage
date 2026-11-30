@@ -1400,6 +1400,8 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
     fitWho(); onW(fitWho); if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fitWho);
     tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i,true)})});
     if('IntersectionObserver' in W) new IntersectionObserver(function(es){vis=es[0].isIntersecting; go(cur)},{threshold:.3}).observe($('#panels'));
+    function wfLoad(){wfs.forEach(function(f){var im=$('img',f); if(im) im.loading='eager'})}
+    if('IntersectionObserver' in W){var wo=new IntersectionObserver(function(es){if(es[0].isIntersecting){wfLoad(); wo.disconnect()}},{rootMargin:'900px 0px'}); wo.observe($('#panels'))} else wfLoad();
   })();
 
   /* ---------- شبكة الـ 100 ---------- */
@@ -1473,7 +1475,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
     })();
     var steps=$$('.hw-s',how), rail=$('#hwRail'), cur=-1, k=(parseFloat(how.style.getPropertyValue('--hs'))||1)*1.02;
     function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)})}
-    var px=function(i,el){var v=+el.dataset.x*k, r=el.parentNode.getBoundingClientRect(), c=r.left+r.width/2; return Math.max(12-c,Math.min(D.documentElement.clientWidth-12-el.offsetWidth-c,v))}, py=function(i,el){return +el.dataset.y*k};
+    var px=function(i,el){var v=+el.dataset.x*k, r=el.getBoundingClientRect(), w=el.offsetWidth, c=r.left+r.width/2-w/2-(+gsap.getProperty(el,'x')||0); return Math.max(26-c,Math.min(D.documentElement.clientWidth-26-w-c,v))}, py=function(i,el){return +el.dataset.y*k};
     gsap.set('.hw-share,.hw-toast',{scale:0,opacity:0});
     how.classList.add('sk'); how.style.setProperty('--len',small()?'230svh':'400svh');
     var tl=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:how,start:'top top',end:'bottom bottom',scrub:small()?.4:1,invalidateOnRefresh:true,
