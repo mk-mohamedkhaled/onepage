@@ -123,7 +123,7 @@ html.go [data-h],html:not(.js) [data-h]{opacity:1;transform:none}
 .pays{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:clamp(14px,2.6vh,30px);font-size:13.5px;font-weight:700}
 .pays b{font-weight:700;opacity:.9;margin-inline-end:4px}
 .pl{flex:none;height:36px;padding:0 12px;border-radius:10px;background:#fff;display:inline-flex;align-items:center;justify-content:center;direction:ltr}
-.pl img{display:block;width:auto}.p-mada{height:17px}.p-apple{height:26px}.p-stc{height:14px}
+.pl img{display:block;width:auto}.p-mada{height:17px}.p-apple{height:26px}
 .pays.in-a{margin:0 0 24px}.pays.in-a .pl{border:1.5px solid var(--line)}
 
 /* شريط الفئات المايل على حافة الهيرو */
@@ -727,7 +727,7 @@ h2+p,h2+.lead{margin-top:18px}
 @media (max-width:640px){
   .sec{padding:46px 0}
   .hero .pays{gap:6px}.hero .pays b{font-size:12.5px;margin-inline-end:2px;white-space:nowrap}
-  .hero .pl{height:30px;padding:0 8px;border-radius:9px}.hero .p-mada{height:14px}.hero .p-apple{height:22px}.hero .p-stc{height:12px}
+  .hero .pl{height:30px;padding:0 8px;border-radius:9px}.hero .p-mada{height:14px}.hero .p-apple{height:22px}
   .ft-g>div:last-child{grid-column:1/-1}
   .ft2 .pl{height:34px}
   .menu-f .pays{flex-wrap:nowrap}
@@ -860,6 +860,54 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
   html.js [data-r]{opacity:1;transform:none}
 }
 .mg2 *{animation-play-state:paused!important}.mg2.run *{animation-play-state:running!important}
+
+/* ================= جولة 16: طلبات العميل ================= */
+/* شعارات الدفع: 6 خانات متساوية بتتصغر مع العرض (--ps = نسبة الحجم) */
+.pays{display:grid;grid-template-columns:repeat(6,minmax(0,calc(76px*var(--ps,1))))}.pays b{grid-column:1/-1;margin:0 0 2px}
+.ft-g .pays{grid-template-columns:repeat(3,minmax(0,76px))}
+.pays .pl,.sc-o .pl{min-width:0;height:calc(36px*var(--ps,1));padding:0;border-radius:calc(10px*var(--ps,1))}.sc-o .pl{flex:1 1 0;max-width:calc(76px*var(--ps,1))}
+.pl img{max-width:82%;object-fit:contain}
+.pl .p-mada{height:calc(17px*var(--ps,1))}.pl .p-apple{height:calc(25px*var(--ps,1))}.pl .p-visa{height:calc(13px*var(--ps,1))}.pl .p-mc{height:calc(21px*var(--ps,1))}.pl .p-tabby{height:calc(20px*var(--ps,1))}.pl .p-tamara{height:calc(19px*var(--ps,1))}
+.sc-o .pl{--ps:.94}
+@media (min-width:861px) and (max-height:780px){.hero .pays{--ps:.84;margin-top:10px;row-gap:4px}.hero .pays b{margin:0}}
+@media (max-width:640px){.pays,.sc-o .pl{--ps:.76}.pays{gap:5px}.ft-g .pays{grid-template-columns:repeat(6,minmax(0,58px))}}
+/* شعارات السوشيال والرسايل جوه الشرايح */
+.bi{flex:none;display:block;width:19px;height:19px}
+.oc .bi+.ico{font-size:15px;opacity:.7}.oc.sq{padding:0;width:36px;justify-content:center}.oc.lt{direction:ltr;letter-spacing:.02em}
+.hw-share .bi{width:20px;height:20px}
+.fv2 .ch{display:flex;align-items:center;gap:7px}.fv2 .ch .bi{width:17px;height:17px}
+.sc-o .brk{display:none}
+@media (max-width:860px){.oc.sq{width:32px}.sc-o .brk{display:block;flex:0 0 100%;height:0}}
+@media (max-width:640px){.bi{width:17px;height:17px}.oc.sq{width:30px}.hw-share .bi{width:17px;height:17px}}
+/* من يقدر يستفيد: صورة لكل فئة بتتكشف مع التبويب */
+@media (min-width:861px){.who-b{grid-template-columns:.74fr 1.26fr}}
+.panels{min-height:max(468px,var(--ph,0px))}
+@media (min-width:861px){.tabs .tab{flex:1 1 auto}}
+.pn{inset-inline-end:37%}
+.pn h3{font-size:clamp(24px,2.5vw,38px)}
+.wfs{position:absolute;inset-block:0;inset-inline-end:0;width:43%;overflow:hidden;background:var(--ink)}
+.wf{position:absolute;inset:0;margin:0;opacity:0;clip-path:inset(0 0 100% 0);transition:opacity .3s .75s,clip-path 0s 1.1s}
+.wf.on{opacity:1;z-index:1;clip-path:inset(0);transition:clip-path 1s var(--e)}
+.wf img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%);transform:scale(1.16);transition:transform 1.8s var(--e)}
+.wf.on img{transform:scale(1.02)}
+.wf::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to left,var(--purple) 0,rgba(103,97,255,.6) 16%,rgba(103,97,255,0) 54%),linear-gradient(to top,rgba(46,42,52,.38),rgba(46,42,52,0) 38%)}
+.wf-b{position:absolute;z-index:2;left:22px;bottom:22px;width:54px;height:54px;border-radius:17px;background:var(--lemon);color:var(--ink);display:grid;place-items:center;box-shadow:0 14px 30px rgba(46,42,52,.3);transform:scale(0) rotate(-18deg);transition:transform .3s}
+.wf-b .ico{font-size:26px}
+.wf.on .wf-b{transform:none;transition:transform .7s var(--eb) .55s;animation:wfb 5s ease-in-out 1.4s infinite}
+@keyframes wfb{50%{translate:0 -7px}}
+.wf-m{position:absolute;z-index:3;top:-34px;inset-inline-end:-30px;width:150px;height:150px;fill:none;stroke:rgba(253,247,231,.5);stroke-width:1.1;animation:wfm 38s linear infinite;pointer-events:none}
+@keyframes wfm{to{rotate:360deg}}
+@media (max-width:1080px) and (min-width:861px){.who-b{grid-template-columns:.84fr 1.16fr}.pn{inset-inline-end:34%}.wfs{width:38%}}
+@media (max-width:640px){
+  .panels{min-height:var(--ph,640px)}
+  .wfs{inset:0 0 auto 0;width:auto;height:222px;background:var(--purple)}
+  .wf::after{inset:0 0 -2px 0;background:linear-gradient(to top,var(--purple) 0,var(--purple) 4%,rgba(103,97,255,.55) 24%,rgba(103,97,255,0) 60%)}
+  .wf img{height:calc(100% - 1px)}
+  .pn{inset-inline-end:0;padding-top:214px;justify-content:flex-start}
+  .wf-b{left:16px;bottom:auto;top:16px;width:44px;height:44px;border-radius:14px}.wf-b .ico{font-size:21px}
+  .wf-m{width:110px;height:110px;top:-26px;inset-inline-end:-22px}
+}
+@media (prefers-reduced-motion:reduce){.wf,.wf.on,.wf img,.wf-b{transition:none}.wf.on .wf-b,.wf-m{animation:none}}
 </style>
 </head>
 <body>
@@ -922,7 +970,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
 </div></header>
 <div class="menu" id="menu">
   <a class="m" href="#why" style="--k:0"><b>01</b>ليش ون بيج</a><a class="m" href="#how" style="--k:1"><b>02</b>كيف يشتغل</a><a class="m" href="#features" style="--k:2"><b>03</b>المميزات</a><a class="m" href="#who" style="--k:3"><b>04</b>من يستفيد</a><a class="m" href="#program" style="--k:4"><b>05</b>برنامج أول 100</a><a class="m" href="#faq" style="--k:5"><b>06</b>الأسئلة</a>
-  <div class="menu-f"><a class="btn btn-l" href="signup.html">ابدأ الآن</a><a class="btn btn-g" href="login.html">تسجيل الدخول</a><div class="pays"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-stc" src="assets/pay-stc.svg" alt="STC Pay"></span></div></div>
+  <div class="menu-f"><a class="btn btn-l" href="signup.html">ابدأ الآن</a><a class="btn btn-g" href="login.html">تسجيل الدخول</a><div class="pays"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></div></div>
 </div>
 
 <main id="top">
@@ -938,7 +986,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
       <button class="btn btn-l" type="submit">احجز رابطك<svg class="ico"><use href="#i-arrow"/></svg></button>
     </form>
     <div class="hero-x" data-h style="--d:3"><a href="#how">شوف كيف يشتغل<svg class="ico"><use href="#i-down"/></svg></a></div>
-    <div class="pays" data-h style="--d:4"><b>خيارات دفع تناسب الجميع</b><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-stc" src="assets/pay-stc.svg" alt="STC Pay"></span></div>
+    <div class="pays" data-h style="--d:4"><b>خيارات دفع تناسب الجميع</b><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></div>
   </div></div>
 </section>
 <div class="tiles" aria-hidden="true"><div class="tiles-t" id="tilesT">
@@ -986,7 +1034,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
         <p>عندك معرفة، مهارة، أو خبرة الناس مهتمة فيها؟ لا تخليها توقف عند المحتوى. حوّل اللي تعرفه لشيء يقدر جمهورك يشتريه.</p>
         <h4>وش تقدر تسوي؟</h4>
         <ul><li>بيع منتجاتك الرقمية وملفاتك</li><li>قدم دوراتك التدريبية</li><li>اعرض خدماتك واستشاراتك</li></ul></div>
-      <figure class="sc-p" style="--pos:40% 66%"><img src="assets/why-2.jpg" alt="" loading="lazy"><figcaption class="sc-o"><span class="oc"><svg class="ico"><use href="#i-heart"/></svg></span><span class="oc"><svg class="ico"><use href="#i-share"/></svg></span><svg class="ico ar"><use href="#i-arrow"/></svg><span class="oc l"><svg class="ico"><use href="#i-bag"/></svg></span></figcaption></figure>
+      <figure class="sc-p" style="--pos:40% 66%"><img src="assets/why-2.jpg" alt="" loading="lazy"><figcaption class="sc-o"><span class="oc"><img class="bi" src="assets/soc-ig.svg" alt="Instagram"><svg class="ico"><use href="#i-heart"/></svg></span><span class="oc"><img class="bi" src="assets/soc-tiktok.svg" alt="TikTok"><svg class="ico"><use href="#i-share"/></svg></span><svg class="ico ar"><use href="#i-arrow"/></svg><span class="oc l"><svg class="ico"><use href="#i-bag"/></svg></span></figcaption></figure>
     </article>
     <article class="sc wh cut" style="--i:2">
       <div class="sc-t"><span class="no">03</span><h3>خل الخاص للخاص.</h3>
@@ -994,7 +1042,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
         <p class="k">تعتمد على تطبيقات مختلفة لإدارة مشروعك؟ هذا تشتت وليس خطة عمل.</p>
         <h4>مع ون بيج تقدر:</h4>
         <ul><li>تعرض خدماتك وأسعارك</li><li>تستقبل طلباتك وحجوزاتك</li><li>تجمع عمليات الدفع والبيع في مكان واحد</li></ul></div>
-      <figure class="sc-p" style="--pos:50% 50%"><img src="assets/why-3.jpg" alt="" loading="lazy"><figcaption class="sc-o"><span class="oc">بكم؟</span><span class="oc">كيف أحجز؟</span><span class="oc">وين أحول؟</span></figcaption></figure>
+      <figure class="sc-p" style="--pos:50% 50%"><img src="assets/why-3.jpg" alt="" loading="lazy"><figcaption class="sc-o"><span class="oc sq"><img class="bi" src="assets/soc-wa.svg" alt="WhatsApp"></span><span class="oc lt"><img class="bi" src="assets/soc-sms.svg" alt="">SMS</span><i class="brk"></i><span class="oc">بكم؟</span><span class="oc">كيف أحجز؟</span><span class="oc">وين أحول؟</span></figcaption></figure>
     </article>
     <article class="sc c cut" style="--i:3">
       <div class="sc-t"><span class="no">04</span><h3>العميل جاهز يشتري، لا تطوّل عليه الطريق.</h3>
@@ -1006,7 +1054,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
       <div class="sc-t"><span class="no">05</span><h3>تجربة شراء أوضح.</h3>
         <p>ليش تستخدم حلول ما تراعي طريقة شراء عملاءك؟</p>
         <ul><li>منصة سعودية، بتجربة عربية مبسطة وشاملة للعرض، والحجز، والشراء من نفس الرابط، ومخصصة لهويتك.</li><li>مع خيارات دفع تناسب الجميع.</li></ul></div>
-      <figure class="sc-p" style="--pos:50% 60%"><img src="assets/why-5.jpg" alt="" loading="lazy"><figcaption class="sc-o"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-stc" src="assets/pay-stc.svg" alt="STC Pay"></span></figcaption></figure>
+      <figure class="sc-p" style="--pos:50% 60%"><img src="assets/why-5.jpg" alt="" loading="lazy"><figcaption class="sc-o"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></figcaption></figure>
     </article>
   </div>
 </div></section>
@@ -1047,9 +1095,9 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
           <div class="hp-or"><u><svg class="ico"><use href="#i-file"/></svg></u>قالب جاهز<span>تم التسليم</span></div>
         </div>
       </div></div></div></div>
-      <span class="hw-share" data-x="-200" data-y="-150"><svg class="ico"><use href="#i-link"/></svg>رابط البايو</span>
-      <span class="hw-share" data-x="210" data-y="-40"><svg class="ico"><use href="#i-share"/></svg>الستوري</span>
-      <span class="hw-share" data-x="-190" data-y="110"><svg class="ico"><use href="#i-chat"/></svg>الرسائل</span>
+      <span class="hw-share" data-x="-200" data-y="-150"><img class="bi" src="assets/soc-tiktok.svg" alt="">رابط البايو</span>
+      <span class="hw-share" data-x="210" data-y="-40"><img class="bi" src="assets/soc-ig.svg" alt="">الستوري</span>
+      <span class="hw-share" data-x="-190" data-y="110"><img class="bi" src="assets/soc-wa.svg" alt="">الرسائل</span>
       <span class="hw-toast" data-x="205" data-y="-170"><svg class="ico"><use href="#i-bag"/></svg>طلب جديد</span>
       <span class="hw-toast" data-x="-205" data-y="30"><svg class="ico"><use href="#i-cal"/></svg>حجز جديد</span>
     </div>
@@ -1066,7 +1114,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
   <div class="fgrid">
     <article class="fc i" data-r><div class="fv fv1 mg" data-mg aria-hidden="true"><div class="bt">ادفع الآن</div><span class="tp"></span><div class="okk"><i><svg viewBox="0 0 30 30"><path d="M7 15.500l5.500 5.500L23 9.500" pathLength="1"/></svg></i>تم الدفع</div></div>
       <h3>الدفع الإلكتروني</h3><p>وفّر لعملائك تجربة دفع سهلة ومباشرة من صفحتك، دون الحاجة للانتقال لمنصات أو روابط خارجية.</p></article>
-    <article class="fc c" data-r style="--d:1"><div class="fv fv2 mg" data-mg aria-hidden="true"><svg viewBox="0 0 300 210" preserveAspectRatio="none"><path d="M190 105 C140 105 150 40 96 40"/><path d="M190 105 H96"/><path d="M190 105 C140 105 150 170 96 170"/></svg><span class="lk">opage.sa/yourname</span><span class="ch">رابط البايو</span><span class="ch">الستوري</span><span class="ch">الرسائل</span></div>
+    <article class="fc c" data-r style="--d:1"><div class="fv fv2 mg" data-mg aria-hidden="true"><svg viewBox="0 0 300 210" preserveAspectRatio="none"><path d="M190 105 C140 105 150 40 96 40"/><path d="M190 105 H96"/><path d="M190 105 C140 105 150 170 96 170"/></svg><span class="lk">opage.sa/yourname</span><span class="ch"><img class="bi" src="assets/soc-tiktok.svg" alt="">رابط البايو</span><span class="ch"><img class="bi" src="assets/soc-ig.svg" alt="">الستوري</span><span class="ch"><img class="bi" src="assets/soc-wa.svg" alt="">الرسائل</span></div>
       <h3>التسويق</h3><p>اجمع منتجاتك وخدماتك في رابط واحد، وشاركه عبر قنواتك التسويقية للوصول إلى جمهورك وتحويل اهتمامهم إلى فرص بيع.</p></article>
     <article class="fc wh" data-r style="--d:2"><div class="fv fv3 mg" data-mg aria-hidden="true"><u style="--h:34%"></u><u style="--h:48%"></u><u style="--h:42%"></u><u style="--h:66%"></u><u class="h" style="--h:88%"></u><u style="--h:74%"></u><svg viewBox="0 0 300 210" preserveAspectRatio="none"><polyline points="30,150 78,122 126,134 174,86 222,44 270,70" pathLength="1"/></svg></div>
       <h3>التقارير والتحليلات</h3><p>تابع أداء مبيعاتك ومنتجاتك من لوحة تحكم موحّدة، واستفيد من البيانات لفهم نشاطك التجاري واتخاذ قرارات مدروسة.</p></article>
@@ -1089,6 +1137,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
       <button class="tab" role="tab"><b><svg class="ico"><use href="#i-shop"/></svg></b>أصحاب المشاريع والأعمال المستقلة</button>
     </div>
     <div class="panels cut" id="panels">
+      <div class="wfs" aria-hidden="true"><figure class="wf on" style="--pos:50% 22%"><img src="assets/who-1.jpg" alt="" loading="lazy"><span class="wf-b"><svg class="ico"><use href="#i-users"/></svg></span></figure><figure class="wf" style="--pos:22% 36%"><img src="assets/who-2.jpg" alt="" loading="lazy"><span class="wf-b"><svg class="ico"><use href="#i-bulb"/></svg></span></figure><figure class="wf" style="--pos:50% 24%"><img src="assets/who-3.jpg" alt="" loading="lazy"><span class="wf-b"><svg class="ico"><use href="#i-cap"/></svg></span></figure><figure class="wf" style="--pos:42% 34%"><img src="assets/who-4.jpg" alt="" loading="lazy"><span class="wf-b"><svg class="ico"><use href="#i-pen"/></svg></span></figure><figure class="wf" style="--pos:50% 22%"><img src="assets/who-5.jpg" alt="" loading="lazy"><span class="wf-b"><svg class="ico"><use href="#i-file"/></svg></span></figure><figure class="wf" style="--pos:84% 46%"><img src="assets/who-6.jpg" alt="" loading="lazy"><span class="wf-b"><svg class="ico"><use href="#i-shop"/></svg></span></figure><svg class="wf-m" viewBox="0 0 124.73 124.73"><path d="M103.7 102.19C103.7 103.02 103.02 103.7 102.19 103.7L22.54 103.7C21.71 103.7 21.03 103.02 21.03 102.19L21.03 22.54C21.03 21.7 21.71 21.03 22.54 21.03L102.19 21.03C103.02 21.03 103.7 21.7 103.7 22.54L103.7 102.19M122.29 34.1L90.63 2.44C89.07 0.88 86.96 0 84.75 0L54.91 0L40.78 0L4.88 0C2.18 0 0 2.18 0 4.88L0 40.78L0 48.35L0 84.75C0 86.96 0.88 89.07 2.44 90.63L34.1 122.29C35.66 123.85 37.77 124.73 39.98 124.73L62.36 124.73L83.94 124.73L119.85 124.73C122.54 124.73 124.73 122.54 124.73 119.85L124.73 83.94L124.73 66.65L124.73 39.98C124.73 37.77 123.85 35.65 122.29 34.1z"/></svg></div>
       <article class="pn on"><h3>صنّاع المحتوى والمؤثرين</h3><p>لصنّاع المحتوى اللي يحوّلون تفاعل جمهورهم إلى مصدر دخل، بعيدًا عن الاعتماد على الإعلانات والتعاونات التجارية فقط.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>المنتجات الرقمية</span><span>المحتوى الحصري</span><span>الاستشارات</span><span>الخدمات الخاصة</span></div></article>
       <article class="pn"><h3>الخبراء والمستشارون</h3><p>لأصحاب الخبرات المتخصصة اللي بيستثمرون معرفتهم من خلال تقديم استشارات وجلسات مهنية مدفوعة.</p><h4>وش ممكن تقدمون؟</h4><div class="tags"><span>الاستشارات الفردية</span><span>جلسات التوجيه والإرشاد</span><span>الخدمات الاستشارية المتخصصة</span></div></article>
       <article class="pn"><h3>المدربون والمعلّمون</h3><p>للمدربين والمعلمين اللي يبغون يحوّلون خبراتهم ومحتواهم التعليمي إلى منتجات وخدمات يستفيد منها جمهورهم.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>الأدلة التعليمية</span><span>المواد التدريبية</span><span>الجلسات التدريبية</span><span>الدورات التعليمية</span></div></article>
@@ -1139,7 +1188,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
     <article class="qa" data-c="b" data-r><button aria-expanded="false"><span class="qn">04</span><span class="qt">ما المنتجات والخدمات التي يمكنني بيعها عبر ون بيج؟</span><i></i></button><div class="a"><div><p>تقدر تبيع مجموعة متنوعة من المنتجات والخدمات، منها:</p><ul><li><b>المنتجات الرقمية:</b> الكتب الإلكترونية، القوالب، الأدلة، الصور والملفات القابلة للتحميل.</li><li><b>الخدمات المهنية:</b> التصميم، الكتابة، التطوير، التسويق والخدمات الإبداعية.</li><li><b>الاستشارات:</b> الجلسات الفردية، التدريب، التوجيه والاستشارات المتخصصة.</li></ul><p>وتشمل نماذج الأعمال الموسّعة في خطط المنصة الاشتراكات والدورات التدريبية والمجتمعات المدفوعة.</p></div></div></article>
     <article class="qa" data-c="a" data-r><button aria-expanded="false"><span class="qn">05</span><span class="qt">هل أحتاج إلى موقع إلكتروني أو متجر خاص لاستخدام ون بيج؟</span><i></i></button><div class="a"><div><p>لا تحتاج إلى إنشاء موقع أو متجر مستقل لعرض منتجاتك وخدماتك. ون بيج توفر لك صفحة احترافية تجمع عروضك وأسعارك وخيارات الشراء والحجز في مكان واحد، وتقدر تشارك رابطها على منصات التواصل الاجتماعي.</p></div></div></article>
     <article class="qa" data-c="a" data-r><button aria-expanded="false"><span class="qn">06</span><span class="qt">هل أحتاج إلى عدد معين من المتابعين للبدء؟</span><i></i></button><div class="a"><div><p>مو شرط يكون عندك جمهور كبير عشان تبدأ. سواء كنت صانع محتوى في بدايتك، أو عندك خبرة أو منتج أو خدمة تبي تبيعها، تقدر تستفيد من ون بيج في تأسيس نشاطك التجاري وتنظيم عمليات البيع.</p></div></div></article>
-    <article class="qa" data-c="c" data-r><button aria-expanded="false"><span class="qn">07</span><span class="qt">ما طرق الدفع المتاحة لعملائي؟</span><i></i></button><div class="a"><div><p>توفر ون بيج خيارات دفع تتناسب مع السوق السعودي، وتشمل مدى، وApple Pay، وSTC Pay، لتسهيل إتمام عمليات الشراء والدفع مباشرة من الصفحة.</p><div class="pays in-a"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-stc" src="assets/pay-stc.svg" alt="STC Pay"></span></div></div></div></article>
+    <article class="qa" data-c="c" data-r><button aria-expanded="false"><span class="qn">07</span><span class="qt">ما طرق الدفع المتاحة لعملائي؟</span><i></i></button><div class="a"><div><p>توفر ون بيج خيارات دفع تتناسب مع السوق السعودي، وتشمل مدى، وفيزا، وماستركارد، وApple Pay، وتابي، وتمارا، لتسهيل إتمام عمليات الشراء والدفع مباشرة من الصفحة.</p><div class="pays in-a"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></div></div></div></article>
     <article class="qa" data-c="b" data-r><button aria-expanded="false"><span class="qn">08</span><span class="qt">كيف أستقبل طلبات العملاء وأدير حجوزاتي؟</span><i></i></button><div class="a"><div><p>من خلال صفحتك على ون بيج، تقدر تعرض خدماتك وتستقبل طلبات العملاء وحجوزات الاستشارات والمدفوعات في مكان واحد، بدل إدارة كل عملية عبر تطبيق أو رابط منفصل.</p></div></div></article>
     <article class="qa" data-c="b" data-r><button aria-expanded="false"><span class="qn">09</span><span class="qt">هل يمكنني استخدام ون بيج إذا كنت أبيع منتجاتي وخدماتي بالفعل؟</span><i></i></button><div class="a"><div><p>بالتأكيد. إذا كنت تستقبل طلباتك عبر الرسائل الخاصة أو واتساب، وتعتمد على روابط منفصلة للحجز والدفع، ون بيج تساعدك تجمع عمليات البيع في صفحة واحدة وتوفر لعملائك تجربة شراء أوضح وأسهل.</p></div></div></article>
     <article class="qa" data-c="d" data-r><button aria-expanded="false"><span class="qn">10</span><span class="qt">هل تقدم ون بيج الدعم والمساعدة عند إنشاء صفحتي؟</span><i></i></button><div class="a"><div><p>تركّز ون بيج على مساعدة صنّاع المحتوى من خلال الموارد التعليمية والإرشادات العملية لتطوير أعمالهم. كما يقدم برنامج أول 100 صانع محتوى تدريبًا واستشارات ودعمًا خلال فترة البرنامج.</p></div></div></article>
@@ -1168,7 +1217,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
 </svg></a><p>ون بيج منصة سعودية تساعد صنّاع المحتوى وأصحاب الخبرات ومقدمي الخدمات يحوّلون مهاراتهم ومعرفتهم إلى منتجات وخدمات قابلة للبيع.</p><a class="btn btn-l btn-sm" href="signup.html">ابدأ الآن<svg class="ico"><use href="#i-arrow"/></svg></a></div>
       <div><h6>المنصة</h6><ul><li><a href="#why">ليش ون بيج</a></li><li><a href="#how">كيف يشتغل</a></li><li><a href="#features">المميزات</a></li><li><a href="#who">من يستفيد</a></li></ul></div>
       <div><h6>ابدأ</h6><ul><li><a href="#program">برنامج أول 100</a></li><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="login.html">تسجيل الدخول</a></li><li><a href="signup.html">إنشاء حساب</a></li></ul></div>
-      <div><h6>خيارات الدفع</h6><div class="pays"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-stc" src="assets/pay-stc.svg" alt="STC Pay"></span></div></div>
+      <div><h6>خيارات الدفع</h6><div class="pays"><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></div></div>
     </div>
     <div class="ft-b"><span>© 2026 ون بيج. جميع الحقوق محفوظة.</span><a class="totop" href="#top" aria-label="ارجع لأعلى الصفحة"><svg class="ico"><use href="#i-down"/></svg></a></div>
   </footer>
@@ -1290,16 +1339,20 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
 
   /* ---------- من يستفيد: تبويبات بتتقلب لوحدها ---------- */
   (function(){
-    var tabs=$$('#tabs .tab'), pns=$$('#panels .pn'), cur=0, tm, auto=true, vis=false;
+    var tabs=$$('#tabs .tab'), pns=$$('#panels .pn'), wfs=$$('#panels .wf'), cur=0, tm, auto=true, vis=false;
     $$('.tags').forEach(function(t){$$('span',t).forEach(function(s,i){s.style.setProperty('--k',i)})});
     function go(i,user){
       cur=(i+tabs.length)%tabs.length;
       tabs.forEach(function(t,j){t.classList.toggle('on',j===cur);t.classList.remove('run');t.setAttribute('aria-selected',j===cur)});
       pns.forEach(function(p,j){p.classList.toggle('on',j===cur)});
+      wfs.forEach(function(f,j){f.classList.toggle('on',j===cur)}); // صورة الفئة بتتبدل مع التبويب
       if(user){auto=false; if(small()) tabs[cur].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
       clearTimeout(tm);
       if(auto&&vis&&!RM){void tabs[cur].offsetWidth; tabs[cur].classList.add('run'); tm=setTimeout(function(){go(cur+1)},8000)}
     }
+    // ارتفاع اللوحة = أطول فئة، عشان مفيش نص يخرج برا مع وجود الصورة
+    function fitWho(){var P=$('#panels'), mx=0; if(!P) return; pns.forEach(function(a){var cs=getComputedStyle(a), h=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom); [].forEach.call(a.children,function(c){var s=getComputedStyle(c); h+=c.offsetHeight+parseFloat(s.marginTop)+parseFloat(s.marginBottom)}); if(h>mx) mx=h}); P.style.setProperty('--ph',Math.ceil(mx)+'px')}
+    fitWho(); onW(fitWho); if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fitWho);
     tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i,true)})});
     if('IntersectionObserver' in W) new IntersectionObserver(function(es){vis=es[0].isIntersecting; go(cur)},{threshold:.3}).observe($('#panels'));
   })();
@@ -1375,7 +1428,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
     })();
     var steps=$$('.hw-s',how), rail=$('#hwRail'), cur=-1, k=(parseFloat(how.style.getPropertyValue('--hs'))||1)*1.02;
     function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)})}
-    var px=function(i,el){return +el.dataset.x*k}, py=function(i,el){return +el.dataset.y*k};
+    var px=function(i,el){var v=+el.dataset.x*k, r=el.parentNode.getBoundingClientRect(), c=r.left+r.width/2; return Math.max(8-c,Math.min(W.innerWidth-8-el.offsetWidth-c,v))}, py=function(i,el){return +el.dataset.y*k};
     gsap.set('.hw-share,.hw-toast',{scale:0,opacity:0});
     how.classList.add('sk'); how.style.setProperty('--len',small()?'230svh':'400svh');
     var tl=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:how,start:'top top',end:'bottom bottom',scrub:small()?.4:1,invalidateOnRefresh:true,
