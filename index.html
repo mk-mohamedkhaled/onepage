@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="assets/hero-bg-d.jpg" media="(min-width:861px)">
 <link rel="preload" as="image" href="assets/hero-bg-m.jpg" media="(max-width:860px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* خط الموقع بمقاسات رأسية موحدة (الكلام يقعد في نص الزراير على كل الأجهزة) */
 @font-face{font-family:"OP Tajawal";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/tajawal-400-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
@@ -1123,6 +1123,29 @@ html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
 @media (min-width:861px){.hart{font-size:clamp(6px,min(.72vw,1.45vh),11.5px);margin-top:calc(-30em + 4vh)}}
 @media (min-width:861px){.hart{font-size:clamp(6px,min(.68vw,1.36vh),10.8px);margin-top:calc(-30em + 5vh)}}
 .ha-row b{white-space:nowrap;font-size:1.12em}.ha-row{gap:.75em}
+
+/* ================= جولة 25: ظهور أسرع + فراغات أقل + زراير موحدة ================= */
+/* الهيرو بيبان على طول بعد التحميل */
+.ln>span{transition-duration:.75s}.ln:nth-child(2)>span{transition-delay:.06s}.ln:nth-child(3)>span{transition-delay:.12s}
+[data-h]{transition-duration:.6s;transition-delay:calc(.12s + var(--d,0)*.06s)}
+.hart>*{transition-duration:.6s,.75s;transition-delay:calc(.15s + var(--k,0)*.05s)}
+/* العناصر اللي بتظهر بالسكرول: أسرع ومن غير تأخير طويل */
+html.js [data-r]{transform:translateY(14px);transition-duration:.55s;transition-delay:calc(var(--d,0)*50ms)}
+.stack.flat .sc{transition:opacity .5s,transform .65s var(--e);transition-delay:calc(var(--i,0)*45ms)}
+/* فراغات بين الأقسام */
+@media (min-width:861px){.how-pin{padding-top:clamp(90px,11vh,112px)}}
+.who{padding-bottom:clamp(44px,4.5vw,72px)}
+.prog{padding-bottom:clamp(40px,4vw,64px)}
+.faq{padding-top:clamp(24px,3vw,48px)}
+/* الزراير */
+.sc-o .oc,.stack.flat .sc:nth-child(-n+2) .oc{height:34px}
+@media (max-width:860px){.sc-o .oc,.stack.flat .sc:nth-child(-n+2) .oc{height:32px}}
+@media (min-width:861px){.tab{padding:12px 16px}.tab b{width:38px;height:38px}}
+/* لينكات الفوتر على اللمس: مساحة ضغط كفاية */
+@media (max-width:860px){.ft2 ul{gap:0}.ft2 li a{padding:9px 0}}
+/* مشهد "كيف يشتغل": طوله على قد محتواه ومتثبت في نص الشاشة (من غير فراغ قبله وبعده) */
+.how.sk{height:calc(var(--pinH,100svh) + var(--len,300svh))}
+.how.sk .how-pin{height:var(--pinH,100svh);top:calc((100svh - var(--pinH,100svh)) / 2)}
 </style>
 </head>
 <body>
@@ -1477,13 +1500,13 @@ html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
   if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){fonts=true}); else fonts=true;
   function markPre(){var k=R.dataset.pre||'1'; prx.forEach(function(b){b.classList.toggle('on',b.dataset.p===k)})}
   function runPre(){
-    var id=++preRun, p=0, t0=performance.now(), MIN=1900, MAX=4600;
+    var id=++preRun, p=0, t0=performance.now(), MIN=800, MAX=2400;
     R.classList.remove('go','out','done','burst'); v.pause&&v.pause();
     function fin(){
       R.classList.add('out');
       setTimeout(function(){if(id===preRun) R.classList.add('burst')},110);
-      setTimeout(function(){if(id!==preRun)return; R.classList.add('go'); try{v.currentTime=0}catch(_){ } v.play&&!RM&&v.play().catch(function(){})},700);
-      setTimeout(function(){if(id===preRun) R.classList.add('done')},1850);
+      setTimeout(function(){if(id!==preRun)return; R.classList.add('go'); try{v.currentTime=0}catch(_){ } v.play&&!RM&&v.play().catch(function(){})},480);
+      setTimeout(function(){if(id===preRun) R.classList.add('done')},1300);
     }
     if(RM){R.classList.add('go','done');return}
     (function tick(){
@@ -1547,7 +1570,7 @@ html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
     function flatIn(cards){
       if(!('IntersectionObserver' in W)){cards.forEach(function(c){c.classList.add('shown')}); return}
       if(fio) return;
-      fio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown'); fio.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.1});
+      fio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown'); fio.unobserve(e.target)}})},{rootMargin:'0px 0px -3% 0px',threshold:.01});
       cards.forEach(function(c){fio.observe(c)});
     }
     fit(); W.addEventListener('load',fit); onW(fit); if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
@@ -1558,7 +1581,7 @@ html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
 
   /* ---------- الظهور عند السكرول + تشغيل الموشن وهو ظاهر بس ---------- */
   if('IntersectionObserver' in W){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -3% 0px',threshold:.01});
     $$('[data-r]').forEach(function(e){io.observe(e)});
     var mo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('in',e.isIntersecting)})},{threshold:.15});
     $$('[data-mg]').forEach(function(e){
@@ -1665,8 +1688,12 @@ html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
     function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)})}
     var px=function(i,el){var v=+el.dataset.x*k, r=el.getBoundingClientRect(), w=el.offsetWidth, c=r.left+r.width/2-w/2-(+gsap.getProperty(el,'x')||0); return Math.max(26-c,Math.min(D.documentElement.clientWidth-26-w-c,v))}, py=function(i,el){return +el.dataset.y*k};
     gsap.set('.hw-share,.hw-toast',{scale:0,opacity:0});
-    how.classList.add('sk'); how.style.setProperty('--len',small()?'230svh':'400svh');
-    var tl=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:how,start:'top top',end:'bottom bottom',scrub:small()?.4:1,invalidateOnRefresh:true,
+    how.classList.add('sk'); how.style.setProperty('--len',small()?'230svh':'310svh');
+    // المشهد اللي بيثبت طوله = طول محتواه بس (مش الشاشة كلها)، وبيتثبت في نص الشاشة: كده مفيش فراغ قبله ولا بعده
+    var hp=$('#howPin'), pinTop=0;
+    function fitPin(){hp.style.height='auto'; var hh=Math.min(hp.offsetHeight+24,W.innerHeight); hp.style.height=''; how.style.setProperty('--pinH',hh+'px'); pinTop=Math.max(0,(W.innerHeight-hh)/2)}
+    fitPin();
+    var tl=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:how,start:function(){return 'top top+='+pinTop},end:function(){return 'bottom bottom-='+pinTop},scrub:small()?.4:1,invalidateOnRefresh:true,onRefreshInit:fitPin,
       onUpdate:function(st){set(Math.min(4,Math.floor(st.progress*4.999)));rail.style.setProperty('--p',st.progress.toFixed(4))}}});
     // 1: المنتجات بتدخل
     tl.fromTo('.hp-card',{xPercent:function(i){return i%2?-130:130},opacity:0,rotate:function(i){return i%2?-9:9}},{xPercent:0,opacity:1,rotate:0,duration:.5,stagger:.11},.05)
