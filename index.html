@@ -987,6 +987,21 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
   .stack.flat .sc:nth-child(-n+2) .sc-o{flex-wrap:nowrap;gap:6px}.stack.flat .sc:nth-child(-n+2) .oc{height:32px;padding:0 9px}
   .stack.flat .sc-o .brk{display:block;flex:0 0 100%;height:0}
 }
+
+/* ================= جولة 22: الكروت على الموبايل والتابلت كلها باينة من غير تراص ================= */
+@media (max-width:860px){
+  .stack.flat{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;height:auto;--ch:auto}
+  .stack.flat .sc{position:relative;top:auto;height:auto;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 14px 20px;box-shadow:none;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .85s var(--e)}
+  .stack.flat .sc.shown{opacity:1;transform:none}
+  .stack.flat .sc-p{order:-1;flex:none;height:auto;max-height:none;aspect-ratio:16/10}
+  .stack.flat .sc-t{flex:none;overflow:visible;padding:0 4px;justify-content:flex-start}
+}
+@media (min-width:641px) and (max-width:860px){
+  .stack.flat{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack.flat .sc{padding:16px 16px 22px}
+  .stack.flat .sc:nth-child(5){grid-column:1/-1}.stack.flat .sc:nth-child(5) .sc-p{aspect-ratio:21/8}
+}
+@media (min-width:641px) and (max-width:860px){.stack.flat .sc h3{font-size:22px;margin-bottom:8px}.stack.flat .sc p{font-size:14.5px;line-height:1.7}.stack.flat .sc li{font-size:14px}.stack.flat .sc h4{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -1384,7 +1399,9 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
     function fit(){
       var cards=$$('.sc',st), fg=$('.fgrid'), fcs=fg?$$('.fc',fg):[]; st.classList.remove('nostick'); covers=[];
       cards.concat(fcs).forEach(function(c){c.classList.remove('under')});
-      if(small()||touch){
+      // MK 1/12: مفيش تراص على أي مقاس، الكروت كلها باينة. (الكود القديم متساب لو حب يرجّعه: STACKED=true)
+      var STACKED=false;
+      if(STACKED&&(small()||touch)){
         st.classList.toggle('flat',false); st.classList.add('cs');
         cards.forEach(function(c){c.style.setProperty('--h',c.offsetHeight+'px')}); covers.push(tops(cards));
         if(fg){
