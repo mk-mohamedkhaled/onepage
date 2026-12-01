@@ -1072,6 +1072,57 @@ html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
 .ha-feat{top:24.2em;height:11.8em}
 @media (max-width:860px){.hart{margin-top:30px}}
 .ha-feat{height:auto;align-items:center}.ha-th{align-self:stretch;min-height:9.4em}
+
+/* ================= جولة 24: المشهد بفواصل واضحة ================= */
+/* الكمبيوتر والتابلت: مساحة 60×60، الموبايل في النص، وكل حاجة حواليه بينها وبينه فاصل ثابت */
+.hart{width:60em;height:60em;margin-top:-30em;font-size:clamp(6px,min(.66vw,1.2vh),10.5px)}
+.ha-glow{left:8em;top:5em;width:44em;height:44em}
+.ha-mk{left:7em;top:3em;width:46em;height:46em}
+.ha-shd{left:15em;top:50em;width:30em}
+.ha-ph{left:18em;top:1em;width:24em;height:50em;rotate:-5deg}
+.ha-cov{height:18.5em}.ha-id{top:10.4em}.ha-lnk{top:16.3em}
+/* المنتجات اللي جوه الموبايل: صفين بس تحت الكارت الطالع، من غير ما حاجة تتغطى نصها */
+.ha-list{top:34.4em;gap:1em}
+.ha-list .ha-slot,.ha-list .ha-row:nth-child(3){display:none}
+/* كارت الدورة الطالع من الموبايل، بصورة حقيقية */
+.ha-feat{left:9em;top:21.4em;width:30.5em;height:auto;rotate:-5deg;grid-template-columns:10.5em 1fr;padding:1.2em;gap:.9em 1.3em}
+.ha-th{min-height:10em}
+.ha-th::after{display:none}
+.ha-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ha-th::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(103,97,255,.8),rgba(103,97,255,.05) 70%)}
+.ha-th i{position:relative;z-index:1;width:4.2em;height:4.2em;border-radius:50%;background:var(--lemon);color:var(--ink);display:grid;place-items:center;box-shadow:0 .6em 1.4em rgba(28,24,70,.35)}
+.ha-th i .ico{font-size:1.9em}
+/* الدواير والإشعارات برا الموبايل بفاصل */
+.ha-bd.b1{--s:13em;left:0;top:4.5em}
+.ha-bd.b3{--s:12.5em;left:0;top:39em}
+.ha-bd.b2{--s:14em;left:46em;right:auto;top:25.5em}
+.ha-nt{left:44.5em;right:auto;top:6em}
+.ha-paid{left:21.5em;right:auto;top:54.5em}
+.ha-bd span{font-size:1.15em}
+/* التابلت: نفس التوزيع، في النص تحت الكلام */
+@media (max-width:860px){.hart{margin:40px auto 0;font-size:calc(min(100vw - 2*var(--pad),600px)/60)}}
+/* الموبايل: الموبايل والكارت فوق، "تم الدفع" تحتهم، والتلات دواير في صف لوحدهم تحت */
+@media (max-width:640px){
+  .hart{width:40em;height:73.5em;margin:34px auto 0;font-size:calc((100vw - 2*var(--pad))/40)}
+  .ha-glow{left:-2em;top:4em}.ha-mk{left:-3em;top:2em}
+  .ha-ph{left:8em;top:1em;rotate:-4deg}
+  .ha-shd{left:5em;top:50em}
+  .ha-feat{left:.4em;top:21.3em;width:30.6em;rotate:-4deg}
+  .ha-nt{display:none}
+  .ha-paid{left:11.4em;top:54em}
+  .ha-bd{top:61em}.ha-bd span{font-size:1.2em}
+  .ha-bd.b1{--s:12.4em;left:auto;right:0}
+  .ha-bd.b2{--s:12.4em;left:13.8em;right:auto}
+  .ha-bd.b3{--s:12.4em;left:0}
+}
+.ha-nt{left:46em}
+@media (max-width:860px){.hero{padding-bottom:calc(4.5vw + 70px)}}
+@media (max-width:640px){.ha-bd.b1,.ha-bd.b2,.ha-bd.b3{top:61em}}
+@media (max-width:860px){.hero{padding-bottom:calc(4.5vw + 100px)}}
+/* الكمبيوتر: المشهد أكبر سنة وبينزل في المساحة الفاضية فوق الماركي */
+@media (min-width:861px){.hart{font-size:clamp(6px,min(.72vw,1.45vh),11.5px);margin-top:calc(-30em + 4vh)}}
+@media (min-width:861px){.hart{font-size:clamp(6px,min(.68vw,1.36vh),10.8px);margin-top:calc(-30em + 5vh)}}
+.ha-row b{white-space:nowrap;font-size:1.12em}.ha-row{gap:.75em}
 </style>
 </head>
 <body>
@@ -1161,7 +1212,7 @@ html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
         <div class="ha-list"><i class="ha-slot"></i><div class="ha-row"><u><svg class="ico"><use href="#i-cal"/></svg></u><p><b>جلسة استشارية</b><span>حجز موعد</span></p><em>149 ر.س</em></div><div class="ha-row"><u><svg class="ico"><use href="#i-grid"/></svg></u><p><b>قالب جاهز</b><span>تحميل فوري</span></p><em>49 ر.س</em></div><div class="ha-row"><u><svg class="ico"><use href="#i-book"/></svg></u><p><b>كتاب إلكتروني</b><span>منتج رقمي</span></p><em>39 ر.س</em></div></div>
         <i class="ha-home"></i>
       </div></div>
-      <div class="ha-feat" style="--k:3"><div class="ha-th"><svg class="ico"><use href="#i-play"/></svg></div><div class="ha-ft"><b>دورة تدريبية</b><span>دورة مسجّلة</span><em>299 ر.س</em></div><div class="ha-go">اشترِ الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div>
+      <div class="ha-feat" style="--k:3"><div class="ha-th"><img src="assets/who-3.jpg" alt=""><i><svg class="ico"><use href="#i-play"/></svg></i></div><div class="ha-ft"><b>دورة تدريبية</b><span>دورة مسجّلة</span><em>299 ر.س</em></div><div class="ha-go">اشترِ الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div>
       <div class="ha-bd b1" style="--k:4"><i><svg class="ico"><use href="#i-cal"/></svg></i><span>حجوزات</span></div>
       <div class="ha-bd b2" style="--k:5"><i><svg class="ico"><use href="#i-cap"/></svg></i><span>دورات تدريبية</span></div>
       <div class="ha-bd b3" style="--k:6"><i><svg class="ico"><use href="#i-file"/></svg></i><span>منتجات رقمية</span></div>
