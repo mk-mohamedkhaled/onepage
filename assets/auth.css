@@ -150,3 +150,11 @@ h1 em{font-style:normal;color:var(--purple)}
 }
 @media (max-width:420px){.picks{gap:8px}.pick{padding:11px 10px;font-size:15px;gap:9px}.pick .ic{width:36px;height:36px}.stepper li{font-size:0;gap:0}.stepper li.on{font-size:14px;gap:9px}.top .tl{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+
+/* جولة 26: التابلت */
+@media (min-width:641px) and (max-width:900px){
+  .au{grid-template-rows:auto minmax(0,1fr)}
+  .vis{height:clamp(300px,40svh,480px);padding:16px 16px 0}
+  .fm{justify-content:center;padding:24px 40px 40px}
+  .mid{width:min(520px,100%);margin:auto;padding:12px 0}
+}
