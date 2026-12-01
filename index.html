@@ -10,8 +10,8 @@
 <meta property="og:title" content="ون بيج">
 <meta property="og:description" content="ون بيج منصة سعودية تخليك تعرض منتجاتك الرقمية وخدماتك، وتستقبل الحجوزات والمدفوعات من صفحة وحدة.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/hero-d.jpg" media="(min-width:861px)">
-<link rel="preload" as="image" href="assets/hero-m.jpg" media="(max-width:860px)">
+<link rel="preload" as="image" href="assets/hero-bg-d.jpg" media="(min-width:861px)">
+<link rel="preload" as="image" href="assets/hero-bg-m.jpg" media="(max-width:860px)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -1002,6 +1002,76 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
   .stack.flat .sc:nth-child(5){grid-column:1/-1}.stack.flat .sc:nth-child(5) .sc-p{aspect-ratio:21/8}
 }
 @media (min-width:641px) and (max-width:860px){.stack.flat .sc h3{font-size:22px;margin-bottom:8px}.stack.flat .sc p{font-size:14.5px;line-height:1.7}.stack.flat .sc li{font-size:14px}.stack.flat .sc h4{font-size:13.5px}}
+
+/* ================= جولة 23: الهيرو مشهد ثابت بدل الفيديو ================= */
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/hero-bg-d.jpg) 50% 50%/cover no-repeat;pointer-events:none}
+.hero-sh{background:linear-gradient(to left,rgba(103,97,255,.7),rgba(103,97,255,0) 55%)}
+.hart{--ink:#2E2A34;position:absolute;left:0;top:50%;width:56em;height:57em;margin-top:-28.5em;font-size:clamp(6px,min(.72vw,1.28vh),11px);direction:rtl;pointer-events:none}
+.hart>*{position:absolute;opacity:0;translate:0 2.2em;transition:opacity .9s var(--e),translate 1.1s var(--e);transition-delay:calc(.45s + var(--k,0)*.09s)}
+html.go .hart>*,html:not(.js) .hart>*{opacity:1;translate:0 0}
+/* ضوء وعلامة البراند ورا الموبايل */
+.ha-glow{left:6em;top:6em;width:44em;height:44em;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,0))}
+.ha-mk{left:5em;top:4em;width:46em;height:46em;fill:none;stroke:rgba(255,255,255,.26);stroke-width:.5;rotate:-14deg}
+.ha-shd{left:13em;top:50.5em;width:30em;height:4.4em;border-radius:50%;background:radial-gradient(closest-side,rgba(28,24,60,.45),rgba(28,24,60,0))}
+/* الموبايل */
+.ha-ph{left:16em;top:1.5em;width:24.5em;height:50em;border-radius:3.8em;background:var(--ink);padding:.75em;rotate:-6deg;box-shadow:0 3em 5em rgba(28,24,70,.38),inset 0 0 0 .18em rgba(255,255,255,.14)}
+.ha-scr{position:relative;width:100%;height:100%;border-radius:3.05em;overflow:hidden;background:var(--cream)}
+.ha-cov{position:absolute;inset:0 0 auto 0;height:19em}
+.ha-cov img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.ha-cov i{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(46,42,52,.35),rgba(46,42,52,0) 30%,rgba(46,42,52,.1) 50%,rgba(103,97,255,.92))}
+.ha-sb{position:absolute;inset:1em 1.8em auto 1.8em;display:flex;justify-content:space-between;align-items:center;direction:ltr;color:#fff;font-size:1.05em;font-weight:800}
+.ha-sb span{display:flex;gap:.25em;align-items:flex-end}.ha-sb span i{width:.3em;height:.75em;border-radius:.1em;background:#fff}.ha-sb span i:nth-child(1){height:.45em}.ha-sb span i:nth-child(2){height:.6em}
+.ha-nc{position:absolute;left:50%;top:.75em;width:7.6em;height:2.1em;margin-left:-3.8em;border-radius:2em;background:var(--ink)}
+.ha-id{position:absolute;right:1.7em;left:1.7em;top:11.4em;color:#fff;text-align:right}
+.ha-id b{display:block;font-size:2em;font-weight:900;line-height:1.15}
+.ha-id span{display:block;font-size:1.1em;opacity:.92;margin-top:.25em;font-weight:600}
+.ha-soc{position:absolute;left:0;top:.35em;display:flex;gap:.45em}
+.ha-soc img{width:2.5em;height:2.5em;padding:.5em;border-radius:50%;background:#fff;box-shadow:0 .4em .8em rgba(28,24,70,.25)}
+.ha-lnk{position:absolute;right:1.7em;top:17.6em;height:2.6em;padding:0 1.1em;border-radius:2em;background:var(--lemon);color:var(--ink);font-size:1em;font-weight:900;line-height:2.65em;direction:ltr;box-shadow:0 .5em 1.2em rgba(28,24,70,.25)}
+.ha-list{position:absolute;inset:21.6em 1.2em auto 1.2em;display:flex;flex-direction:column;gap:.85em}
+.ha-slot{display:block;height:5.4em;border-radius:1.3em;border:.15em dashed rgba(103,97,255,.45);background:rgba(103,97,255,.06)}
+.ha-row{display:flex;align-items:center;gap:.9em;height:5.4em;padding:0 .9em;border-radius:1.3em;background:#fff;box-shadow:0 .4em 1.2em rgba(46,42,52,.08)}
+.ha-row u{flex:none;width:3.3em;height:3.3em;border-radius:1em;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:1em}.ha-row u .ico{font-size:1.65em}
+.ha-row p{flex:1;min-width:0;line-height:1.25}.ha-row b{display:block;font-size:1.22em;font-weight:900;color:var(--ink)}.ha-row span{display:block;font-size:.98em;color:var(--mut);font-weight:600}
+.ha-row em{flex:none;font-style:normal;font-size:1em;font-weight:900;color:var(--ink);background:var(--lemon);border-radius:2em;padding:.35em .75em .3em}
+.ha-home{position:absolute;left:50%;bottom:.9em;width:8.5em;height:.42em;margin-left:-4.25em;border-radius:1em;background:var(--ink);opacity:.85}
+/* الكارت اللي طالع من الموبايل */
+.ha-feat{left:9.5em;top:21.6em;width:34em;height:12.6em;padding:1.3em;border-radius:2em;background:#fff;rotate:-6deg;display:grid;grid-template-columns:9.8em 1fr;grid-template-rows:1fr auto;gap:.9em 1.2em;box-shadow:0 2.6em 4.6em rgba(28,24,70,.4),0 0 0 .2em rgba(255,255,255,.6)}
+.ha-th{grid-row:1/3;grid-column:1;border-radius:1.4em;background:linear-gradient(145deg,#8A85FF,var(--purple) 55%,#4C46D8);display:grid;place-items:center;color:var(--lemon);position:relative;overflow:hidden}
+.ha-th::after{content:"";position:absolute;width:13em;height:13em;right:-6em;bottom:-7em;border-radius:50%;border:.2em solid rgba(206,255,95,.45)}
+.ha-th .ico{font-size:3.6em}
+.ha-ft{grid-column:2;text-align:right;line-height:1.2}
+.ha-ft b{display:block;font-size:1.9em;font-weight:900;color:var(--ink)}.ha-ft span{display:block;font-size:1.15em;color:var(--mut);font-weight:600;margin-top:.2em}
+.ha-ft em{display:inline-block;margin-top:.55em;font-style:normal;font-size:1.25em;font-weight:900;color:var(--ink);background:var(--lemon);border-radius:2em;padding:.3em .85em .25em}
+.ha-go{grid-column:2;height:3.2em;border-radius:2em;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;gap:.6em;font-size:1.15em;font-weight:900}
+.ha-go .ico{font-size:1.25em}
+/* الدواير حوالين الموبايل */
+.ha-bd{display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--s,13em);height:var(--s,13em);border-radius:50%;padding:1.1em;background:rgba(255,255,255,.18);border:.15em solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(.6em);backdrop-filter:blur(.6em);box-shadow:0 1.8em 3.4em rgba(28,24,70,.28)}
+.ha-bd::before{content:"";position:absolute;inset:1.1em;border-radius:50%;background:#fff}
+.ha-bd i{position:relative;display:grid;place-items:center;width:4.6em;height:4.6em;border-radius:1.4em;background:var(--lemon);color:var(--ink)}
+.ha-bd i .ico{font-size:2.4em}
+.ha-bd span{position:relative;display:block;margin-top:.7em;text-align:center;font-size:1.1em;font-weight:900;color:var(--ink);line-height:1.15;padding:0 .6em}
+.ha-bd.b1{left:.5em;top:7.5em}
+.ha-bd.b2{--s:14.5em;right:-.5em;top:33em}.ha-bd.b2 i{background:var(--purple);color:#fff}
+.ha-bd.b3{--s:12.5em;left:2.5em;top:37em}
+/* إشعار الطلب + تم الدفع */
+.ha-nt{right:.5em;top:4em;display:flex;align-items:center;gap:.9em;padding:.9em 1.4em .9em 1em;border-radius:1.6em;background:#fff;box-shadow:0 1.6em 3em rgba(28,24,70,.3)}
+.ha-nt u{width:3.4em;height:3.4em;border-radius:1em;background:var(--lemon);color:var(--ink);display:grid;place-items:center}.ha-nt u .ico{font-size:1.7em}
+.ha-nt p{line-height:1.2;text-align:right}.ha-nt b{display:block;font-size:1.3em;font-weight:900;color:var(--ink)}.ha-nt span{display:block;font-size:1.02em;color:var(--mut);font-weight:600}
+.ha-paid{right:16.5em;top:51em;display:flex;align-items:center;gap:.8em;height:4.6em;padding:0 .7em 0 1.2em;border-radius:2.6em;background:var(--ink);color:#fff;box-shadow:0 1.6em 3em rgba(28,24,70,.35)}
+.ha-paid u{width:3em;height:3em;border-radius:50%;background:var(--lemon);color:var(--ink);display:grid;place-items:center}.ha-paid u .ico{font-size:1.7em}
+.ha-paid b{font-size:1.25em;font-weight:900}
+.ha-paid .pl{height:3em;width:5.2em;max-width:none;border-radius:1.5em;padding:0}.ha-paid .p-mada{height:1.4em}
+/* التابلت والموبايل: المشهد تحت الكلام، والمكعبات خلفه بس */
+@media (max-width:860px){
+  .hero::before{inset:auto 0 0 0;height:min(150vw,820px);background:url(assets/hero-bg-m.jpg) 50% 100%/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%);mask-image:linear-gradient(to bottom,transparent,#000 22%)}
+  .hart{position:relative;left:auto;top:auto;margin:26px auto 0;font-size:calc(min(100vw - 2*var(--pad),520px)/57)}
+}
+@media (prefers-reduced-motion:reduce){.hart>*{transition:none;translate:none;opacity:1}}
+/* الكارت الطالع ينزل سنة عشان مايغطيش رابط الصفحة */
+.ha-feat{top:24.2em;height:11.8em}
+@media (max-width:860px){.hart{margin-top:30px}}
+.ha-feat{height:auto;align-items:center}.ha-th{align-self:stretch;min-height:9.4em}
 </style>
 </head>
 <body>
@@ -1068,9 +1138,8 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
 </div>
 
 <main id="top">
-<!-- الهيرو: فيديو موشن من الهوية -->
+<!-- الهيرو: مشهد ثابت من الهوية (موبايل صفحة صانع محتوى) -->
 <section class="hero">
-  <video class="hero-v" id="heroV" muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="hero-sh"></div>
   <div class="w hero-in"><div class="hero-t">
     <h1><span class="ln"><span>جمهورك يتابعك،</span></span><span class="ln"><span>ليش ما يصير</span></span><span class="ln"><span><em>مصدر دخلك؟</em></span></span></h1>
@@ -1081,7 +1150,25 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
     </form>
     <div class="hero-x" data-h style="--d:3"><a href="#how">شوف كيف يشتغل<svg class="ico"><use href="#i-down"/></svg></a></div>
     <div class="pays" data-h style="--d:4"><b>خيارات دفع تناسب الجميع</b><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></div>
-  </div></div>
+  </div>
+    <div class="hart" aria-hidden="true">
+      <i class="ha-glow"></i><svg class="ha-mk" viewBox="0 0 124.73 124.73"><path d="M103.7 102.19C103.7 103.02 103.02 103.7 102.19 103.7L22.54 103.7C21.71 103.7 21.03 103.02 21.03 102.19L21.03 22.54C21.03 21.7 21.71 21.03 22.54 21.03L102.19 21.03C103.02 21.03 103.7 21.7 103.7 22.54L103.7 102.19M122.29 34.1L90.63 2.44C89.07 0.88 86.96 0 84.75 0L54.91 0L40.78 0L4.88 0C2.18 0 0 2.18 0 4.88L0 40.78L0 48.35L0 84.75C0 86.96 0.88 89.07 2.44 90.63L34.1 122.29C35.66 123.85 37.77 124.73 39.98 124.73L62.36 124.73L83.94 124.73L119.85 124.73C122.54 124.73 124.73 122.54 124.73 119.85L124.73 83.94L124.73 66.65L124.73 39.98C124.73 37.77 123.85 35.65 122.29 34.1z"/></svg><i class="ha-shd"></i>
+      <div class="ha-ph" style="--k:1"><div class="ha-scr">
+        <div class="ha-cov"><img src="assets/who-1.jpg" alt=""><i></i></div>
+        <div class="ha-sb"><b>9:41</b><span><i></i><i></i><i></i></span></div><i class="ha-nc"></i>
+        <div class="ha-id"><b>اسمك هنا</b><span>صانع محتوى · مدرّب</span><div class="ha-soc"><img src="assets/soc-ig.svg" alt=""><img src="assets/soc-tiktok.svg" alt=""><img src="assets/soc-wa.svg" alt=""></div></div>
+        <div class="ha-lnk">opage.sa/yourname</div>
+        <div class="ha-list"><i class="ha-slot"></i><div class="ha-row"><u><svg class="ico"><use href="#i-cal"/></svg></u><p><b>جلسة استشارية</b><span>حجز موعد</span></p><em>149 ر.س</em></div><div class="ha-row"><u><svg class="ico"><use href="#i-grid"/></svg></u><p><b>قالب جاهز</b><span>تحميل فوري</span></p><em>49 ر.س</em></div><div class="ha-row"><u><svg class="ico"><use href="#i-book"/></svg></u><p><b>كتاب إلكتروني</b><span>منتج رقمي</span></p><em>39 ر.س</em></div></div>
+        <i class="ha-home"></i>
+      </div></div>
+      <div class="ha-feat" style="--k:3"><div class="ha-th"><svg class="ico"><use href="#i-play"/></svg></div><div class="ha-ft"><b>دورة تدريبية</b><span>دورة مسجّلة</span><em>299 ر.س</em></div><div class="ha-go">اشترِ الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div>
+      <div class="ha-bd b1" style="--k:4"><i><svg class="ico"><use href="#i-cal"/></svg></i><span>حجوزات</span></div>
+      <div class="ha-bd b2" style="--k:5"><i><svg class="ico"><use href="#i-cap"/></svg></i><span>دورات تدريبية</span></div>
+      <div class="ha-bd b3" style="--k:6"><i><svg class="ico"><use href="#i-file"/></svg></i><span>منتجات رقمية</span></div>
+      <div class="ha-nt" style="--k:2"><u><svg class="ico"><use href="#i-bag"/></svg></u><p><b>طلب جديد</b><span>دورة تدريبية</span></p></div>
+      <div class="ha-paid" style="--k:7"><u><svg viewBox="0 0 24 24" class="ico"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></u><b>تم الدفع</b><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt=""></span></div>
+    </div>
+  </div>
 </section>
 <div class="tiles" aria-hidden="true"><div class="tiles-t" id="tilesT">
   <span class="tile i cut"><svg class="ico"><use href="#i-file"/></svg>منتجات رقمية</span><span class="tile l cut"><svg class="ico"><use href="#i-play"/></svg>دورات تدريبية</span><span class="tile c cut"><svg class="ico"><use href="#i-chat"/></svg>استشارات</span><span class="tile i cut"><svg class="ico"><use href="#i-pen"/></svg>خدمات</span><span class="tile l cut"><svg class="ico"><use href="#i-cal"/></svg>حجوزات</span><span class="tile c cut"><svg class="ico"><use href="#i-card"/></svg>مدفوعات</span>
@@ -1331,17 +1418,8 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
   // على الموبايل شريط العنوان بيغيّر ارتفاع الشاشة وقت السكرول: بنتجاهل ده ونعيد الحساب بس لما العرض يتغير
   function onW(fn){var w=W.innerWidth,t; W.addEventListener('resize',function(){if(touch&&W.innerWidth===w) return; w=W.innerWidth; clearTimeout(t); t=setTimeout(fn,200)})}
 
-  /* ---------- فيديو الهيرو: نسخة للشاشات العريضة ونسخة للموبايل ---------- */
-  var v=$('#heroV'), vReady=false, vKind='';
-  function setVideo(){
-    var k=small()?'m':'d'; if(k===vKind) return; vKind=k;
-    v.poster='assets/hero-'+k+'.jpg'; v.classList.add('on');
-    if(RM) return; // اللي مقفّل الحركة يشوف صورة ثابتة
-    v.src='assets/hero-'+k+'.mp4'; v.load();
-  }
-  v.addEventListener('loadeddata',function(){vReady=true});
-  setVideo();
-  onW(setVideo);
+  /* ---------- الهيرو بقى مشهد ثابت (طلب العميل 1/12): مفيش فيديو، ودي بدل مكانه عشان باقي الكود مايتكسرش ---------- */
+  var v={src:'',pause:function(){},play:function(){return Promise.resolve()}}, vReady=true;
 
   /* ---------- البريلودر: 3 أشكال، والاختيار بيتحفظ ---------- */
   var pre=$('#pre'), nums=$$('.pnn',pre), prx=$$('#prx button'), fonts=false, preRun=0;
@@ -1438,7 +1516,7 @@ html.out .m3w{transform:scale(1.5);opacity:0;transition:transform .5s var(--e),o
       else mo.observe(e);
     });
     var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(RM||!v.src)return; if(e.isIntersecting){R.classList.contains('go')&&v.play().catch(function(){})}else v.pause()})},{threshold:.05});
-    vo.observe(v);
+    if(v.nodeType) vo.observe(v);
   }else{$$('[data-r],[data-mg]').forEach(function(e){e.classList.add('in','run')})}
 
   /* ---------- من يستفيد: تبويبات بتتقلب لوحدها ---------- */
