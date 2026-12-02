@@ -1334,6 +1334,30 @@ html.go .hart.hv1>.ha-bd,html.go .hart.hv1>.ha-nt,html.go .hart.hv1>.ha-paid{ani
 .hart.hv1 .ha-ft em{font-size:1.75em;padding:.3em .8em .25em;box-shadow:0 .3em .8em rgba(46,42,52,.12)}
 .hart.hv1 .st3>.ha-row em{font-size:1.3em;padding:.35em .8em .3em}
 .hv1 .co-it em{font-size:1.15em}.hv1 .co-tot b{font-size:1.75em}
+
+/* ================= جولة 34 ================= */
+/* (1) مسافة أوضح بين الهيدر وأول الهيرو */
+@media (min-width:861px){.hero{padding-top:156px}}
+@media (min-width:861px) and (max-height:800px){.hero{padding-top:146px}}
+@media (min-width:641px) and (max-width:860px){.hero{padding-top:140px}}
+@media (max-width:640px){.hero{padding-top:138px}}
+/* (2) الدواير: زجاج أنضف + رسمة صغيرة لكل فئة بدل الأيقونة */
+.hart .ha-bd{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.5),rgba(255,255,255,.14) 62%);border:.16em solid rgba(255,255,255,.6);box-shadow:0 2em 3.8em rgba(28,24,70,.34),inset 0 .35em .9em rgba(255,255,255,.45)}
+.hart .ha-bd::before{inset:1em;background:linear-gradient(165deg,#fff 30%,#F1EFFF);box-shadow:inset 0 -.5em 1.2em rgba(103,97,255,.1),0 .6em 1.4em rgba(28,24,70,.16)}
+.hart .ha-bd .il{position:relative;width:5.6em;height:5.25em;overflow:visible;filter:drop-shadow(0 .55em .7em rgba(28,24,70,.22));rotate:-6deg}
+.hart .ha-bd.b2 .il{width:6em;height:5.6em;rotate:4deg}
+.hart .ha-bd span{margin-top:.75em;font-size:1.14em;letter-spacing:-.01em}
+.il .xw{fill:#fff;stroke:rgba(46,42,52,.1);stroke-width:1}
+.il .xp{fill:var(--purple)}.il .xl{fill:var(--lemon)}.il .xk{fill:var(--ink)}.il .xg{fill:#E9E7F5}
+.il .xs{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.il .xls{fill:none;stroke:var(--lemon);stroke-width:2;stroke-linecap:round}
+/* (3) الشريط بالعرض زي المسطرة، والهيرو تحته مستقيم عشان يركب عليه مظبوط */
+.hero{clip-path:none}
+.tiles{transform:none;width:100%;margin-inline-start:0;margin-top:-43px;padding:14px 0}
+.tiles-t{padding-right:12px;animation-duration:42s}
+@media (min-width:861px){.hero{padding-bottom:112px}}
+@media (max-width:860px){.hero{padding-bottom:92px}.tiles{margin-top:-39px}}
+@media (max-width:640px){.tiles{margin-top:-37px}}
 </style>
 </head>
 <body>
@@ -1418,9 +1442,9 @@ html.go .hart.hv1>.ha-bd,html.go .hart.hv1>.ha-nt,html.go .hart.hv1>.ha-paid{ani
       <svg class="hv-beams" style="--k:2"></svg>
       <div class="st3" style="--k:1"><div class="hv-back"><div class="hv-t"><div class="hv-co"><div class="co-h"><b>إتمام الشراء</b><span>opage.sa/yourname</span></div><div class="co-it"><img src="assets/who-3.jpg" alt=""><p><b>دورة تدريبية</b><span>دورة مسجّلة</span></p><em>299 ر.س</em></div><span class="co-l">طريقة الدفع</span><div class="co-pay"><span class="on"><img class="q-mada" src="assets/pay-mada.svg" alt=""></span><span><img class="q-visa" src="assets/pay-visa.svg" alt=""></span><span><img class="q-apple" src="assets/pay-apple.svg" alt=""></span><span><img class="q-tabby" src="assets/pay-tabby.svg" alt=""></span></div><div class="co-tot"><span>الإجمالي</span><b>299 ر.س</b></div><div class="co-btn">ادفع الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div></div></div><div class="hv-front"><div class="hv-t"><div class="sp-cov"><img src="assets/who-1.jpg" alt=""><i></i></div><div class="sp-id"><b>اسمك هنا</b><span>صانع محتوى · مدرّب</span><div class="sp-soc"><img src="assets/soc-ig.svg" alt=""><img src="assets/soc-tiktok.svg" alt=""><img src="assets/soc-wa.svg" alt=""></div></div><div class="sp-lnk">opage.sa/yourname</div><div class="sp-gh"><i></i><i></i><i></i></div></div></div>
       <div class="ha-feat" style="--k:3"><div class="ha-th"><img src="assets/who-3.jpg" alt=""><i><svg class="ico"><use href="#i-play"/></svg></i></div><div class="ha-ft"><b>دورة تدريبية</b><span>دورة مسجّلة</span><em>299 ر.س</em></div><div class="ha-go">اشترِ الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div><div class="ha-row r1" style="--k:4"><u><svg class="ico"><use href="#i-cal"/></svg></u><p><b>جلسة استشارية</b><span>حجز موعد</span></p><em>149 ر.س</em></div><div class="ha-row r2" style="--k:5"><u><svg class="ico"><use href="#i-book"/></svg></u><p><b>كتاب إلكتروني</b><span>منتج رقمي</span></p><em>39 ر.س</em></div></div>
-      <div class="ha-bd b1" style="--k:4"><i><svg class="ico"><use href="#i-cal"/></svg></i><span>حجوزات</span></div>
-      <div class="ha-bd b2" style="--k:5"><i><svg class="ico"><use href="#i-cap"/></svg></i><span>دورات تدريبية</span></div>
-      <div class="ha-bd b3" style="--k:6"><i><svg class="ico"><use href="#i-file"/></svg></i><span>منتجات رقمية</span></div>
+      <div class="ha-bd b1" style="--k:4"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><rect class="xw" x="4" y="9" width="56" height="48" rx="10"/><path class="xp" d="M14 9h36a10 10 0 0 1 10 10v5H4v-5A10 10 0 0 1 14 9z"/><rect class="xk" x="17" y="3" width="6" height="12" rx="3"/><rect class="xk" x="41" y="3" width="6" height="12" rx="3"/><rect class="xg" x="12" y="29" width="10" height="6" rx="2"/><rect class="xg" x="27" y="29" width="10" height="6" rx="2"/><rect class="xg" x="42" y="29" width="10" height="6" rx="2"/><rect class="xg" x="12" y="38" width="10" height="6" rx="2"/><rect class="xl" x="27" y="38" width="10" height="6" rx="2"/><rect class="xg" x="42" y="38" width="10" height="6" rx="2"/><rect class="xg" x="12" y="47" width="10" height="6" rx="2"/><rect class="xg" x="27" y="47" width="10" height="6" rx="2"/><rect class="xg" x="42" y="47" width="10" height="6" rx="2"/><path class="xk xs" d="M29.4 41.2l2.1 1.7 3.9-3.6"/></svg><span>حجوزات</span></div>
+      <div class="ha-bd b2" style="--k:5"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><defs><linearGradient id="ilp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C87FF"/><stop offset="1" stop-color="#4C46D8"/></linearGradient></defs><rect x="3" y="17" width="50" height="38" rx="9" fill="url(#ilp)"/><circle class="xl" cx="28" cy="36" r="10"/><path class="xk" d="M25 31.5v9l7.5-4.5z"/><path class="xk" d="M46 3l16 7-16 7-16-7z"/><path class="xk" d="M37 13.5v6c0 2.5 4 4.5 9 4.5s9-2 9-4.5v-6l-9 4z"/><path class="xls" d="M60 10.5v8"/><circle class="xl" cx="60" cy="20" r="2.2"/></svg><span>دورات تدريبية</span></div>
+      <div class="ha-bd b3" style="--k:6"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><path class="xw" d="M12 4h24l14 14v34a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z"/><path class="xg" d="M36 4v10a4 4 0 0 0 4 4h10z"/><rect class="xp" x="13" y="16" width="16" height="4" rx="2"/><rect class="xg" x="13" y="25" width="28" height="4" rx="2"/><rect class="xg" x="13" y="33" width="22" height="4" rx="2"/><circle class="xl" cx="47" cy="45" r="12"/><path class="xk xs" d="M47 38.5v11m-4.5-4.5l4.5 4.5 4.5-4.5"/></svg><span>منتجات رقمية</span></div>
       <div class="ha-nt" style="--k:2"><u><svg class="ico"><use href="#i-bag"/></svg></u><p><b>طلب جديد</b><span>دورة تدريبية</span></p></div>
       <div class="ha-paid" style="--k:7"><u><svg viewBox="0 0 24 24" class="ico"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></u><b>تم الدفع</b><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt=""></span></div>
     </div>
@@ -1739,7 +1763,8 @@ html.go .hart.hv1>.ha-bd,html.go .hart.hv1>.ha-nt,html.go .hart.hv1>.ha-paid{ani
   })();
 
   /* ---------- شريط الفئات: نكرر العناصر عشان الحركة تبقى متصلة ---------- */
-  var tt=$('#tilesT'); if(tt){var h=tt.innerHTML; tt.innerHTML=h+h+h+h;}
+  // الشريط: نسخة كفاية تغطي أعرض شاشة، ونكررها مرتين والحركة نص الطول بالظبط = لوب متصل من غير فراغ
+  var tt=$('#tilesT'); if(tt){var one=tt.innerHTML; var ow=tt.scrollWidth||1, need=Math.max(W.screen&&W.screen.width||0,W.innerWidth,1920)+240, k=Math.max(1,Math.ceil(need/ow)), half=''; for(var q=0;q<k;q++) half+=one; tt.innerHTML=half+half; tt.style.animationDuration=(k*ow/44).toFixed(1)+'s';}
 
   /* ---------- الظهور عند السكرول + تشغيل الموشن وهو ظاهر بس ---------- */
   if('IntersectionObserver' in W){
