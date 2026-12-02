@@ -1236,6 +1236,104 @@ p,li,.lead,.qt,.wa-t p{text-wrap:pretty}
   .how.static .hw-s:not(:last-child)::before{inset-inline-start:14.5px;top:36px}
   .how.static .hw-s .x p{padding-inline-start:44px}
 }
+
+/* ================= جولة 33: الهيرو شاشة زي Stan (الشكل ١-أ) ================= */
+.hart.hv1 .hv-t{position:absolute;inset:0;border-radius:2.7em;overflow:hidden;background:var(--cream);box-shadow:0 3.2em 6em rgba(28,24,70,.42),0 0 0 .32em rgba(255,255,255,.62)}
+.hart.hv1 .ha-scr{border-radius:0}
+@keyframes hvBob{0%,100%{translate:0 0}50%{translate:0 -.55em}}
+@keyframes hvOut{from{transform:translate(var(--fx,0),var(--fy,0)) scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes hvPing{0%{scale:1}35%{scale:1.22}100%{scale:1}}
+.hart.hv1 .ha-row{transition:box-shadow .45s,translate .45s var(--e)}
+.hart.hv1 .ha-nt.ping u{animation:hvPing .6s var(--eb)}
+.hart.hv1>.ha-bd{opacity:1;translate:none;transition:none;animation:hvOut 1s var(--eb) both,hvBob 6.5s ease-in-out infinite;animation-delay:calc(.7s + var(--k,0)*.13s),calc(2.4s + var(--k,0)*-.9s);animation-play-state:paused}
+html.go .hart.hv1>.ha-bd{animation-play-state:running}
+html:not(.js) .hart.hv1 *{animation:none!important}
+.hv1 .hv-co{position:absolute;inset:0;padding:2.6em 1.5em 0;text-align:right;color:var(--ink)}
+.hv1 .co-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.6em}
+.hv1 .co-h b{font-size:1.6em;font-weight:900;white-space:nowrap}
+.hv1 .co-h span{font-size:.92em;font-weight:800;color:var(--purple);background:rgba(103,97,255,.1);border-radius:2em;padding:.4em .8em .35em;direction:ltr}
+.hv1 .co-it{display:flex;align-items:center;gap:.9em;padding:.8em;border-radius:1.4em;background:#fff;box-shadow:0 .4em 1.2em rgba(46,42,52,.08)}
+.hv1 .co-it img{flex:none;width:5em;height:5em;border-radius:1em;object-fit:cover;object-position:50% 18%}
+.hv1 .co-it p{flex:1;min-width:0;line-height:1.25}
+.hv1 .co-it b{display:block;font-size:1.2em;font-weight:900;white-space:nowrap}
+.hv1 .co-it span{display:block;font-size:.95em;color:var(--mut);font-weight:600}
+.hv1 .co-it em{flex:none;font-style:normal;font-weight:900;background:var(--lemon);border-radius:2em;padding:.35em .75em .3em;font-size:1em}
+.hv1 .co-l{display:block;margin:1.7em 0 .8em;font-size:1.05em;font-weight:800;color:var(--mut)}
+.hv1 .co-pay{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.hv1 .co-pay span{height:3.7em;border-radius:1.1em;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 .12em rgba(46,42,52,.1)}
+.hv1 .co-pay span.on{box-shadow:0 0 0 .22em var(--purple),0 .6em 1.4em rgba(103,97,255,.2)}
+.hv1 .co-pay img{display:block;height:1.55em;width:auto}
+.hv1 img.q-apple{height:2em}
+.hv1 img.q-visa{height:1.2em}
+.hv1 .co-tot{display:flex;justify-content:space-between;align-items:center;margin-top:1.6em;padding-top:1.2em;border-top:.14em dashed rgba(46,42,52,.16);font-weight:800}
+.hv1 .co-tot span{font-size:1.1em;color:var(--mut)}
+.hv1 .co-tot b{font-size:1.5em;font-weight:900}
+.hv1 .co-btn{position:absolute;left:1.5em;right:1.5em;bottom:2em;height:4.4em;border-radius:2.2em;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;gap:.6em;font-size:1.2em;font-weight:900;box-shadow:0 1em 2em rgba(103,97,255,.35)}
+.hv1 .co-btn .ico{font-size:1.2em}
+/* ===== الشكل 1 بتلات نسخ أقرب لـ Stan: الكروت كلها طالعة من الشاشة، الدفع ورا، أشعة للدواير ===== */
+.hart.hv1 .st3{left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;transform:var(--tilt)}
+.hart.hv1 .st3>*{position:absolute}
+.hart.hv1 .hv-front{left:21em;top:2em;width:23em;height:46em;transform-style:preserve-3d}
+.hart.hv1 .hv-back{left:33.5em;top:-1em;width:20em;height:40em;translate:0 0 var(--zb,-3em)}
+.hart.hv1 .hv-t{animation:none}
+.hart.hv1 .hv-back .hv-t::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(103,97,255,.16),rgba(46,42,52,.08))}
+/* صفحة صانع المحتوى زي الريفرنس: صورة كبيرة والاسم في النص فوق */
+.sp-cov{position:absolute;inset:0 0 auto 0;height:30em}
+.sp-cov img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.sp-cov i{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(46,42,52,.5),rgba(46,42,52,0) 32%,rgba(46,42,52,0) 60%,var(--cream))}
+.sp-id{position:absolute;left:0;right:0;top:2.6em;text-align:center;color:#fff}
+.sp-id b{display:block;font-size:2.3em;font-weight:900;line-height:1.1;text-shadow:0 .2em .8em rgba(0,0,0,.25)}
+.sp-id span{display:block;font-size:1.05em;font-weight:700;opacity:.92;margin-top:.3em}
+.sp-soc{display:flex;justify-content:center;gap:.6em;margin-top:.9em}
+.sp-soc img{width:2.5em;height:2.5em;padding:.5em;border-radius:50%;background:#fff;box-shadow:0 .4em .8em rgba(28,24,70,.25)}
+.sp-lnk{position:absolute;left:50%;top:25.4em;translate:-50% 0;height:2.6em;padding:0 1.1em;border-radius:2em;background:var(--lemon);color:var(--ink);font-size:1em;font-weight:900;line-height:2.65em;direction:ltr;white-space:nowrap;box-shadow:0 .5em 1.2em rgba(28,24,70,.25)}
+.sp-gh{position:absolute;left:1.3em;right:1.3em;top:30.5em;display:flex;flex-direction:column;gap:.8em}
+.sp-gh i{display:block;height:4.4em;border-radius:1.3em;border:.15em dashed rgba(103,97,255,.35);background:rgba(103,97,255,.05)}
+/* الكروت اللي طالعة من الشاشة */
+.hart.hv1 .st3>.ha-feat{left:7.5em;top:19.5em;width:30em;height:auto;rotate:none;translate:0 0 var(--zf,3.5em)}
+.hart.hv1 .st3>.ha-row{width:25.5em;height:5.8em;padding:0 1em;border-radius:1.5em;box-shadow:0 1.6em 3em rgba(28,24,70,.32);translate:0 0 var(--zr,2em)}
+.hart.hv1 .st3>.ha-row.r1{left:13em;top:34em}
+.hart.hv1 .st3>.ha-row.r2{left:14.5em;top:40.6em}
+.hart.hv1 .st3>.ha-row.lit{box-shadow:0 0 0 .22em var(--purple),0 1.6em 3em rgba(103,97,255,.38)}
+.hart.hv1 .st3>.ha-feat.lit{box-shadow:0 2.6em 4.6em rgba(28,24,70,.4),0 0 0 .3em var(--lemon)}
+/* الطلوع من الشاشة (جوه المجموعة اللي مايلة) */
+.hart.hv1 .st3>.ha-feat,.hart.hv1 .st3>.ha-row{opacity:1;animation:hvOut 1s var(--eb) both paused;animation-delay:calc(.8s + var(--k,0)*.14s)}
+html.go .hart.hv1 .st3>.ha-feat,html.go .hart.hv1 .st3>.ha-row{animation-play-state:running}
+/* الدواير والإشعارات */
+.hart.hv1>.ha-bd.b1{--s:12.5em;left:.5em;top:5em}
+.hart.hv1>.ha-bd.b3{--s:12em;left:0;top:41em}
+.hart.hv1>.ha-bd.b2{--s:13.5em;left:46.5em;top:22em}
+.hart.hv1>.ha-nt{left:43em;top:44em}
+.hart.hv1>.ha-paid{left:24em;top:52.5em}
+.hart.hv1>.ha-bd,.hart.hv1>.ha-nt,.hart.hv1>.ha-paid{z-index:4;opacity:1;translate:none;transition:none;animation:hvOut 1s var(--eb) both,hvBob 6.5s ease-in-out infinite;animation-delay:calc(1.1s + var(--k,0)*.13s),calc(2.4s + var(--k,0)*-.9s);animation-play-state:paused}
+html.go .hart.hv1>.ha-bd,html.go .hart.hv1>.ha-nt,html.go .hart.hv1>.ha-paid{animation-play-state:running}
+.hart.hv1 .hv-beams{left:0;top:0;width:100%;height:100%;overflow:visible}
+/* طفو المجموعة كلها */
+@keyframes hvFloat3{0%,100%{translate:0 0}50%{translate:0 -.8em}}
+.hart.hv1>.st3{animation:hvFloat3 7.5s ease-in-out infinite}
+
+/* 1-أ: نفس زاوية الريفرنس (مايلة ثلاثي الأبعاد) */
+.hart.hv1{--tilt:perspective(90em) rotateX(20deg) rotateY(-22deg) rotateZ(7deg);--zb:-4em;--zf:4em;--zr:2.5em}
+
+@media (max-width:640px){
+  .hart.hv1 .hv-front{left:10em;top:1.5em;width:22em;height:44em}
+  .hart.hv1 .hv-back{left:21em;top:0;width:18em;height:37em}
+  .hart.hv1 .st3>.ha-feat{left:.4em;top:18em;width:30em}
+  .hart.hv1 .st3>.ha-row{width:25em}
+  .hart.hv1 .st3>.ha-row.r1{left:2em;top:32.6em}
+  .hart.hv1 .st3>.ha-row.r2{left:3.5em;top:39.2em}
+  .hart.hv1>.ha-paid{left:11.4em;top:50em}
+  .hart.hv1>.ha-bd.b1,.hart.hv1>.ha-bd.b2,.hart.hv1>.ha-bd.b3{--s:12.4em;top:59em}
+  .hart.hv1>.ha-bd.b1{left:auto;right:0}.hart.hv1>.ha-bd.b2{left:13.8em}.hart.hv1>.ha-bd.b3{left:0}
+  .hart.hv1{--tilt:perspective(80em) rotateX(16deg) rotateY(-16deg) rotateZ(5deg)}
+}
+@media (prefers-reduced-motion:reduce){.hart.hv1 *,.hart.hv1{animation:none!important;transition:none!important}}
+
+.hart.hv1 .st3>.ha-row.lit{translate:0 -.3em var(--zr,2em)}
+/* السعر أوضح (طلب MK) */
+.hart.hv1 .ha-ft em{font-size:1.75em;padding:.3em .8em .25em;box-shadow:0 .3em .8em rgba(46,42,52,.12)}
+.hart.hv1 .st3>.ha-row em{font-size:1.3em;padding:.35em .8em .3em}
+.hv1 .co-it em{font-size:1.15em}.hv1 .co-tot b{font-size:1.75em}
 </style>
 </head>
 <body>
@@ -1302,7 +1400,7 @@ p,li,.lead,.qt,.wa-t p{text-wrap:pretty}
 </div>
 
 <main id="top">
-<!-- الهيرو: مشهد ثابت من الهوية (موبايل صفحة صانع محتوى) -->
+<!-- الهيرو: شاشة صفحة صانع المحتوى (من غير جسم موبايل) والمنتجات طالعة منها، وصفحة الدفع وراها -->
 <section class="hero">
   <div class="hero-sh"></div>
   <div class="w hero-in"><div class="hero-t">
@@ -1315,17 +1413,11 @@ p,li,.lead,.qt,.wa-t p{text-wrap:pretty}
     <div class="hero-x" data-h style="--d:3"><a href="#how">شوف كيف يشتغل<svg class="ico"><use href="#i-down"/></svg></a></div>
     <div class="pays" data-h style="--d:4"><b>خيارات دفع تناسب الجميع</b><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></div>
   </div>
-    <div class="hart" aria-hidden="true">
+    <div class="hart hv1" aria-hidden="true">
       <i class="ha-glow"></i><svg class="ha-mk" viewBox="0 0 124.73 124.73"><path d="M103.7 102.19C103.7 103.02 103.02 103.7 102.19 103.7L22.54 103.7C21.71 103.7 21.03 103.02 21.03 102.19L21.03 22.54C21.03 21.7 21.71 21.03 22.54 21.03L102.19 21.03C103.02 21.03 103.7 21.7 103.7 22.54L103.7 102.19M122.29 34.1L90.63 2.44C89.07 0.88 86.96 0 84.75 0L54.91 0L40.78 0L4.88 0C2.18 0 0 2.18 0 4.88L0 40.78L0 48.35L0 84.75C0 86.96 0.88 89.07 2.44 90.63L34.1 122.29C35.66 123.85 37.77 124.73 39.98 124.73L62.36 124.73L83.94 124.73L119.85 124.73C122.54 124.73 124.73 122.54 124.73 119.85L124.73 83.94L124.73 66.65L124.73 39.98C124.73 37.77 123.85 35.65 122.29 34.1z"/></svg><i class="ha-shd"></i>
-      <div class="ha-ph" style="--k:1"><div class="ha-scr">
-        <div class="ha-cov"><img src="assets/who-1.jpg" alt=""><i></i></div>
-        <div class="ha-sb"><b>9:41</b><span><i></i><i></i><i></i></span></div><i class="ha-nc"></i>
-        <div class="ha-id"><b>اسمك هنا</b><span>صانع محتوى · مدرّب</span><div class="ha-soc"><img src="assets/soc-ig.svg" alt=""><img src="assets/soc-tiktok.svg" alt=""><img src="assets/soc-wa.svg" alt=""></div></div>
-        <div class="ha-lnk">opage.sa/yourname</div>
-        <div class="ha-list"><i class="ha-slot"></i><div class="ha-row"><u><svg class="ico"><use href="#i-cal"/></svg></u><p><b>جلسة استشارية</b><span>حجز موعد</span></p><em>149 ر.س</em></div><div class="ha-row"><u><svg class="ico"><use href="#i-grid"/></svg></u><p><b>قالب جاهز</b><span>تحميل فوري</span></p><em>49 ر.س</em></div><div class="ha-row"><u><svg class="ico"><use href="#i-book"/></svg></u><p><b>كتاب إلكتروني</b><span>منتج رقمي</span></p><em>39 ر.س</em></div></div>
-        <i class="ha-home"></i>
-      </div></div>
-      <div class="ha-feat" style="--k:3"><div class="ha-th"><img src="assets/who-3.jpg" alt=""><i><svg class="ico"><use href="#i-play"/></svg></i></div><div class="ha-ft"><b>دورة تدريبية</b><span>دورة مسجّلة</span><em>299 ر.س</em></div><div class="ha-go">اشترِ الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div>
+      <svg class="hv-beams" style="--k:2"></svg>
+      <div class="st3" style="--k:1"><div class="hv-back"><div class="hv-t"><div class="hv-co"><div class="co-h"><b>إتمام الشراء</b><span>opage.sa/yourname</span></div><div class="co-it"><img src="assets/who-3.jpg" alt=""><p><b>دورة تدريبية</b><span>دورة مسجّلة</span></p><em>299 ر.س</em></div><span class="co-l">طريقة الدفع</span><div class="co-pay"><span class="on"><img class="q-mada" src="assets/pay-mada.svg" alt=""></span><span><img class="q-visa" src="assets/pay-visa.svg" alt=""></span><span><img class="q-apple" src="assets/pay-apple.svg" alt=""></span><span><img class="q-tabby" src="assets/pay-tabby.svg" alt=""></span></div><div class="co-tot"><span>الإجمالي</span><b>299 ر.س</b></div><div class="co-btn">ادفع الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div></div></div><div class="hv-front"><div class="hv-t"><div class="sp-cov"><img src="assets/who-1.jpg" alt=""><i></i></div><div class="sp-id"><b>اسمك هنا</b><span>صانع محتوى · مدرّب</span><div class="sp-soc"><img src="assets/soc-ig.svg" alt=""><img src="assets/soc-tiktok.svg" alt=""><img src="assets/soc-wa.svg" alt=""></div></div><div class="sp-lnk">opage.sa/yourname</div><div class="sp-gh"><i></i><i></i><i></i></div></div></div>
+      <div class="ha-feat" style="--k:3"><div class="ha-th"><img src="assets/who-3.jpg" alt=""><i><svg class="ico"><use href="#i-play"/></svg></i></div><div class="ha-ft"><b>دورة تدريبية</b><span>دورة مسجّلة</span><em>299 ر.س</em></div><div class="ha-go">اشترِ الآن<svg class="ico"><use href="#i-arrow"/></svg></div></div><div class="ha-row r1" style="--k:4"><u><svg class="ico"><use href="#i-cal"/></svg></u><p><b>جلسة استشارية</b><span>حجز موعد</span></p><em>149 ر.س</em></div><div class="ha-row r2" style="--k:5"><u><svg class="ico"><use href="#i-book"/></svg></u><p><b>كتاب إلكتروني</b><span>منتج رقمي</span></p><em>39 ر.س</em></div></div>
       <div class="ha-bd b1" style="--k:4"><i><svg class="ico"><use href="#i-cal"/></svg></i><span>حجوزات</span></div>
       <div class="ha-bd b2" style="--k:5"><i><svg class="ico"><use href="#i-cap"/></svg></i><span>دورات تدريبية</span></div>
       <div class="ha-bd b3" style="--k:6"><i><svg class="ico"><use href="#i-file"/></svg></i><span>منتجات رقمية</span></div>
@@ -1805,6 +1897,39 @@ p,li,.lead,.qt,.wa-t p{text-wrap:pretty}
     if(D.fonts&&D.fonts.ready) D.fonts.ready.then(function(){ScrollTrigger.refresh()});
   }
   if(D.readyState==='complete') initHow(); else W.addEventListener('load',initHow);
+})();
+
+/* ---------- جولة 33: الهيرو (شاشة زي Stan) ---------- */
+/* الشكل 1 بنسخه التلاتة: الكروت بتطلع من الشاشة، أشعة للدواير، والنور بيتنقل بين المنتجات */
+(function(){
+  var H=document.querySelector('.hart.hv1'); if(!H) return;
+  var R=document.documentElement, V=H.getAttribute('data-v'), RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function $(s){return H.querySelector(s)} function $$(s){return [].slice.call(H.querySelectorAll(s))}
+  var scr=$('.hv-front');
+  function rel(e){var r=e.getBoundingClientRect(),h=H.getBoundingClientRect();return {x:r.left-h.left+r.width/2,y:r.top-h.top+r.height*.45}}
+  function beams(){
+    var sv=$('.hv-beams'), s=rel(scr), out='<defs>', poly='';
+    sv.setAttribute('viewBox','0 0 '+H.offsetWidth+' '+H.offsetHeight);
+    $$('.hart.hv1>.ha-bd').forEach(function(b,i){
+      var cx=b.offsetLeft+b.offsetWidth/2, cy=b.offsetTop+b.offsetHeight/2, dx=s.x-cx, dy=s.y-cy, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L, r=b.offsetWidth*.42, q=r*.18;
+      out+='<linearGradient id="hb'+i+'" gradientUnits="userSpaceOnUse" x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+s.x.toFixed(1)+'" y2="'+s.y.toFixed(1)+'"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".85" stop-color="#fff" stop-opacity=".06"/></linearGradient>';
+      poly+='<polygon fill="url(#hb'+i+')" points="'+[cx+nx*r,cy+ny*r,s.x+nx*q,s.y+ny*q,s.x-nx*q,s.y-ny*q,cx-nx*r,cy-ny*r].map(function(v){return v.toFixed(1)}).join(' ')+'"/>';
+    });
+    sv.innerHTML=out+'</defs>'+poly;
+  }
+  // كل حاجة بتعرف نص الشاشة عشان تطلع منه
+  function prep(){
+    var sx=scr.offsetLeft+scr.offsetWidth/2, sy=scr.offsetTop+scr.offsetHeight*.45;
+    $$('.ha-bd,.ha-feat,.ha-nt,.ha-paid,.st3>.ha-row').forEach(function(e){var cx=e.offsetLeft+e.offsetWidth/2, cy=e.offsetTop+e.offsetHeight/2; e.style.setProperty('--fx',(sx-cx).toFixed(1)+'px'); e.style.setProperty('--fy',(sy-cy).toFixed(1)+'px')});
+    beams();
+  }
+  prep(); addEventListener('resize',prep); if(document.fonts) document.fonts.ready.then(beams);
+  if(RM) return;
+  var vis=true; if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(H);
+  function whenGo(cb){if(R.classList.contains('go')) return cb(); var mo=new MutationObserver(function(){if(R.classList.contains('go')){mo.disconnect();cb()}}); mo.observe(R,{attributes:true,attributeFilter:['class']})}
+  var items=[$('.ha-feat')].concat($$('.st3>.ha-row')), nt=$('.ha-nt'), nm=$('.ha-nt span'), i=0;
+  function step(){items.forEach(function(e,j){e.classList.toggle('lit',j===i)}); nm.textContent=items[i].querySelector('b').textContent; nt.classList.remove('ping'); void nt.offsetWidth; nt.classList.add('ping'); i=(i+1)%items.length}
+  whenGo(function(){setTimeout(function(){beams(); step(); setInterval(function(){if(vis&&!document.hidden) step()},2800)},2200)});
 })();
 </script>
 </body>
