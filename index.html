@@ -1174,6 +1174,43 @@ html.js [data-r]{transform:translateY(14px);transition-duration:.55s;transition-
 @media (max-width:860px){.tabs{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 46px);mask-image:linear-gradient(to right,transparent 0,#000 46px)}}
 /* 9) خلفية الهيرو: المكعب الليموني يبعد عن الهيدر */
 @media (min-width:861px){.hero::before{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 150px);mask-image:linear-gradient(to bottom,transparent 0,#000 150px)}}
+
+/* ================= جولة 27 ================= */
+/* الأسئلة الشائعة: من غير تصنيفات */
+.fq-cats{display:none}
+/* من يقدر يستفيد: الكمبيوتر زي ما هو (تبويبات ولوحة)، الموبايل والتابلت قايمة كل فئاتها باينة وكل فئة بتفتح مكانها */
+.wacc{display:none}
+@media (max-width:860px){
+  .who-b{display:none}
+  .wacc{display:flex;flex-direction:column;gap:10px}
+  .wa-i{border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(46,42,52,.06);transition:background .3s}
+  .wa-i summary{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;cursor:pointer;list-style:none;font-weight:900;font-size:16px;line-height:1.35;color:var(--ink);-webkit-tap-highlight-color:transparent}
+  .wa-i summary::-webkit-details-marker{display:none}
+  .wa-i summary b{flex:none;width:40px;height:40px;border-radius:12px;background:var(--cream);display:grid;place-items:center;transition:background .3s,color .3s}
+  .wa-i summary b .ico{font-size:21px}
+  .wa-i summary span{flex:1;min-width:0}
+  .wa-ch{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:var(--cream);transition:background .3s,rotate .35s var(--e)}
+  .wa-ch::before,.wa-ch::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--ink)}
+  .wa-ch::after{rotate:90deg;transition:rotate .35s var(--e)}
+  .wa-i[open]{background:var(--purple)}
+  .wa-i[open] summary{color:#fff}
+  .wa-i[open] summary b{background:var(--lemon);color:var(--ink)}
+  .wa-i[open] .wa-ch{background:var(--lemon)}.wa-i[open] .wa-ch::after{rotate:0deg}
+  .wa-b{padding:0 14px 18px;color:#fff;animation:waIn .45s var(--e)}
+  @keyframes waIn{from{opacity:0;translate:0 -8px}}
+  .wa-f{margin:0 0 14px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--ink)}
+  .wa-f img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%)}
+  .wa-t p{font-size:14.5px;line-height:1.8;font-weight:500}
+  .wa-t h4{font-size:14px;font-weight:900;color:var(--lemon);margin:14px 0 10px}
+  .wa-t .tags span{transform:none;font-size:13.5px;padding:7px 13px 6px}
+}
+@media (min-width:641px) and (max-width:860px){
+  .wa-i summary{min-height:68px;font-size:17px;padding:12px 18px}
+  .wa-b{padding:0 18px 22px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;align-items:center}
+  .wa-f{margin:0;aspect-ratio:4/3}
+  .wa-t p{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){.wa-b{animation:none}}
 </style>
 </head>
 <body>
@@ -1429,6 +1466,14 @@ html.js [data-r]{transform:translateY(14px);transition-duration:.55s;transition-
       <article class="pn"><h3>أصحاب المشاريع والأعمال المستقلة</h3><p>لأصحاب المشاريع اللي عندهم منتجات أو خدمات فعلية، ويبغون ينظّمون عمليات البيع ويوفّرون لعملائهم تجربة شراء أسهل.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>باقات الخدمات</span><span>المنتجات الرقمية</span><span>الجلسات المدفوعة</span><span>الاستشارات</span></div></article>
     </div>
   </div>
+  <div class="wacc">
+    <details class="wa-i" name="who" open><summary><b><svg class="ico"><use href="#i-users"/></svg></b><span>صنّاع المحتوى والمؤثرين</span><i class="wa-ch" aria-hidden="true"></i></summary><div class="wa-b"><figure class="wa-f" style="--pos:50% 22%"><img src="assets/who-1.jpg" alt="" loading="lazy"></figure><div class="wa-t"><p>لصنّاع المحتوى اللي يحوّلون تفاعل جمهورهم إلى مصدر دخل، بعيدًا عن الاعتماد على الإعلانات والتعاونات التجارية فقط.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>المنتجات الرقمية</span><span>المحتوى الحصري</span><span>الاستشارات</span><span>الخدمات الخاصة</span></div></div></div></details>
+    <details class="wa-i" name="who"><summary><b><svg class="ico"><use href="#i-bulb"/></svg></b><span>الخبراء والمستشارون</span><i class="wa-ch" aria-hidden="true"></i></summary><div class="wa-b"><figure class="wa-f" style="--pos:22% 36%"><img src="assets/who-2.jpg" alt="" loading="lazy"></figure><div class="wa-t"><p>لأصحاب الخبرات المتخصصة اللي بيستثمرون معرفتهم من خلال تقديم استشارات وجلسات مهنية مدفوعة.</p><h4>وش ممكن تقدمون؟</h4><div class="tags"><span>الاستشارات الفردية</span><span>جلسات التوجيه والإرشاد</span><span>الخدمات الاستشارية المتخصصة</span></div></div></div></details>
+    <details class="wa-i" name="who"><summary><b><svg class="ico"><use href="#i-cap"/></svg></b><span>المدربون والمعلّمون</span><i class="wa-ch" aria-hidden="true"></i></summary><div class="wa-b"><figure class="wa-f" style="--pos:50% 24%"><img src="assets/who-3.jpg" alt="" loading="lazy"></figure><div class="wa-t"><p>للمدربين والمعلمين اللي يبغون يحوّلون خبراتهم ومحتواهم التعليمي إلى منتجات وخدمات يستفيد منها جمهورهم.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>الأدلة التعليمية</span><span>المواد التدريبية</span><span>الجلسات التدريبية</span><span>الدورات التعليمية</span></div></div></div></details>
+    <details class="wa-i" name="who"><summary><b><svg class="ico"><use href="#i-pen"/></svg></b><span>المستقلون ومقدمو الخدمات</span><i class="wa-ch" aria-hidden="true"></i></summary><div class="wa-b"><figure class="wa-f" style="--pos:42% 34%"><img src="assets/who-4.jpg" alt="" loading="lazy"></figure><div class="wa-t"><p>للمصممين والمطورين والكتّاب والمسوقين والمصورين وغيرهم من المستقلين اللي يبغون يعرضون خدماتهم ويستقبلون طلبات عملائهم بسهولة.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>الخدمات الإبداعية والمهنية</span><span>باقات المشاريع</span><span>المنتجات الرقمية</span></div></div></div></details>
+    <details class="wa-i" name="who"><summary><b><svg class="ico"><use href="#i-file"/></svg></b><span>أصحاب المنتجات الرقمية</span><i class="wa-ch" aria-hidden="true"></i></summary><div class="wa-b"><figure class="wa-f" style="--pos:50% 22%"><img src="assets/who-5.jpg" alt="" loading="lazy"></figure><div class="wa-t"><p>لكل شخص يصمّم أو يطوّر منتجات رقمية قابلة للتحميل، ويبغى يعرضها ويبيعها مباشرة لجمهوره.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>الكتب الإلكترونية</span><span>القوالب الجاهزة</span><span>الأدلة الرقمية</span><span>ملفات التصميم</span><span>الصور</span><span>الفيديوهات</span><span>الملفات القابلة للتحميل</span></div></div></div></details>
+    <details class="wa-i" name="who"><summary><b><svg class="ico"><use href="#i-shop"/></svg></b><span>أصحاب المشاريع والأعمال المستقلة</span><i class="wa-ch" aria-hidden="true"></i></summary><div class="wa-b"><figure class="wa-f" style="--pos:84% 46%"><img src="assets/who-6.jpg" alt="" loading="lazy"></figure><div class="wa-t"><p>لأصحاب المشاريع اللي عندهم منتجات أو خدمات فعلية، ويبغون ينظّمون عمليات البيع ويوفّرون لعملائهم تجربة شراء أسهل.</p><h4>وش ممكن تبيعون؟</h4><div class="tags"><span>باقات الخدمات</span><span>المنتجات الرقمية</span><span>الجلسات المدفوعة</span><span>الاستشارات</span></div></div></div></details>
+  </div>
 </div></section>
 
 <!-- برنامج أول 100 صانع محتوى -->
@@ -1460,9 +1505,6 @@ html.js [data-r]{transform:translateY(14px);transition-duration:.55s;transition-
 <section class="sec fq gridbg" id="faq"><div class="w fq-in">
   <aside class="fq-side">
     <h2 data-r>الأسئلة <em>الشائعة</em></h2>
-    <div class="fq-cats" id="fqCats" data-r style="--d:1">
-      <button class="on" data-c="all">الكل<b>11</b></button><button data-c="a">عن المنصة<b>5</b></button><button data-c="b">البيع والطلبات<b>3</b></button><button data-c="c">الدفع<b>1</b></button><button data-c="d">الدعم والبرنامج<b>2</b></button>
-    </div>
   </aside>
   <div class="fq-list" id="qas">
     <article class="qa" data-c="a" data-r><button aria-expanded="false"><span class="qn">01</span><span class="qt">ما هي منصة ون بيج؟</span><i></i></button><div class="a"><div><p>ون بيج منصة سعودية تتيح لصنّاع المحتوى والخبراء ومقدمي الخدمات عرض منتجاتهم الرقمية وخدماتهم وبيعها من خلال صفحة واحدة، مع أدوات تساعدهم على استقبال الطلبات والحجوزات والمدفوعات وإدارة أعمالهم بسهولة.</p></div></div></article>
@@ -1639,7 +1681,7 @@ html.js [data-r]{transform:translateY(14px);transition-duration:.55s;transition-
     fitWho(); onW(fitWho); if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fitWho);
     tabs.forEach(function(t,i){t.addEventListener('click',function(){go(i,true)})});
     if('IntersectionObserver' in W) new IntersectionObserver(function(es){vis=es[0].isIntersecting; go(cur)},{threshold:.3}).observe($('#panels'));
-    function wfLoad(){wfs.forEach(function(f){var im=$('img',f); if(im) im.loading='eager'})}
+    function wfLoad(){if(small()) return; wfs.forEach(function(f){var im=$('img',f); if(im) im.loading='eager'})}
     if('IntersectionObserver' in W){var wo=new IntersectionObserver(function(es){if(es[0].isIntersecting){wfLoad(); wo.disconnect()}},{rootMargin:'900px 0px'}); wo.observe($('#panels'))} else wfLoad();
   })();
 
@@ -1660,6 +1702,17 @@ html.js [data-r]{transform:translateY(14px);transition-duration:.55s;transition-
     b.addEventListener('click',function(){var o=!q.classList.contains('open'); $$('#qas .qa.open').forEach(function(x){x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')}); q.classList.toggle('open',o); b.setAttribute('aria-expanded',o)});
     if(i===0){q.classList.add('open');b.setAttribute('aria-expanded','true')}
   });
+
+  /* من يستفيد (موبايل وتابلت): الست فئات قدام الزائر، على الموبايل كلها مقفولة عشان تبان مرة وحدة، واللي يفتحها تيجي قدامه */
+  (function(){
+    var its=$$('.wa-i'); if(!its.length) return;
+    if(matchMedia('(max-width:640px)').matches) its[0].open=false;
+    its.forEach(function(d){d.addEventListener('toggle',function(){
+      if(!d.open) return;
+      its.forEach(function(x){if(x!==d) x.open=false}); // واحدة بس مفتوحة (للمتصفحات اللي مابتدعمش name)
+      requestAnimationFrame(function(){var t=d.getBoundingClientRect().top; if(t<80||t>W.innerHeight*.55) W.scrollTo({top:W.scrollY+t-84,behavior:RM?'auto':'smooth'})});
+    })});
+  })();
 
   /* تصنيفات الأسئلة */
   (function(){
