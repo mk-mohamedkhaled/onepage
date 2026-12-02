@@ -1217,6 +1217,25 @@ html.js [data-r]{transform:translateY(14px);transition-duration:.55s;transition-
 @media (max-width:860px){html{scroll-padding-top:40px}}
 /* مفيش كلمة لوحدها في آخر سطر الفقرة */
 p,li,.lead,.qt,.wa-t p{text-wrap:pretty}
+
+/* ================= جولة 29 ================= */
+/* كيف يشتغل على الموبايل والتابلت: شكل ثابت كامل، الموبايل في شكله النهائي والخطوات الخمسة باينة كخط زمني، من غير تثبيت سكرول */
+@media (max-width:860px){
+  .how.calm .how-pin{position:relative;height:auto;min-height:0;padding:72px 0 64px;overflow:hidden}
+  .how.calm .how-top{margin-bottom:24px}
+  .how.calm .how-b{gap:30px}
+  .how.calm .hw-rail{display:none}
+  .how.calm .hw-steps{padding-inline-start:0;min-height:0;margin:0;display:flex;flex-direction:column;gap:20px}
+  .how.calm .hw-s{position:relative;inset:auto;padding:0;margin:0;opacity:1;visibility:visible}
+  .how.calm .hw-s:not(:last-child)::before{content:"";position:absolute;inset-inline-start:16px;top:40px;bottom:-16px;width:3px;border-radius:3px;background:var(--line)}
+  .how.calm .hw-s h3 b{background:var(--purple);color:#fff;transform:none}
+  .how.calm .hw-s .x{grid-template-rows:1fr}
+  .how.calm .hw-s .x p{padding-inline-start:48px}
+}
+@media (max-width:640px){
+  .how.calm .hw-s:not(:last-child)::before{inset-inline-start:14.5px;top:36px}
+  .how.calm .hw-s .x p{padding-inline-start:44px}
+}
 </style>
 </head>
 <body>
@@ -1771,6 +1790,8 @@ p,li,.lead,.qt,.wa-t p{text-wrap:pretty}
       });
       tl.to({}, {duration:.5});
     })();
+    // جولة 29: الموبايل والتابلت = القسم كله ثابت (الموبايل كامل والخطوات الخمسة باينة) من غير تثبيت سكرول
+    if(small()){how.classList.add('static','calm');return}
     var steps=$$('.hw-s',how), rail=$('#hwRail'), cur=-1, k=(parseFloat(how.style.getPropertyValue('--hs'))||1)*1.02;
     function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)})}
     var px=function(i,el){var v=+el.dataset.x*k, r=el.getBoundingClientRect(), w=el.offsetWidth, c=r.left+r.width/2-w/2-(+gsap.getProperty(el,'x')||0); return Math.max(26-c,Math.min(D.documentElement.clientWidth-26-w-c,v))}, py=function(i,el){return +el.dataset.y*k};
