@@ -67,4 +67,6 @@
     (function raf(t){lenis.raf(t); requestAnimationFrame(raf)})(performance.now());
     $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=D.getElementById(a.getAttribute('href').slice(1)); if(t){e.preventDefault(); lenis.scrollTo(t,{offset:-90})}})});
   });
+  // لينك تغيير اللغة بيروح لنفس القسم في الصفحة التانية
+  [].forEach.call(document.querySelectorAll('[data-lng]'),function(a){a.addEventListener('click',function(){a.setAttribute('href',a.getAttribute('href').split('#')[0]+location.hash)})});
 })();
