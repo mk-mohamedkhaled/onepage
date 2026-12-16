@@ -1674,16 +1674,11 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 
 /* 2: شاشة الهيرو مايلة للشمال (عكس قبل)، وكل اللي حواليها اتعكس معاها.
    --hl = اتجاه الميل: في العربي للشمال، ولما تيجي النسخة الإنجليزي بيتعكس لوحده مع --dx */
-.hx{--hl:calc(var(--dx)*-1)}
-.hx-g{transform:perspective(120em) rotateX(7deg) rotateY(calc(var(--hl)*15deg)) rotateZ(calc(var(--hl)*-3deg))}
-.hx .scr{inset-inline-start:auto;inset-inline-end:14em}
-.hx-p{inset-inline-start:auto;inset-inline-end:0;animation:none;will-change:transform,opacity}
-@media (min-width:641px){
-  .ha-bd.b1{inset-inline-end:auto;inset-inline-start:0}
-  .ha-bd.b3{inset-inline-end:auto;inset-inline-start:.6em}
-  .ha-bd.b2{inset-inline-start:auto;inset-inline-end:.4em}
-  .ha-nt{inset-inline-end:auto;inset-inline-start:3.5em}
-}
+/* جولة 43: الشاشة رجعت تميل لليمين بنفس ميل شاشة "كيف يشتغل" بالظبط (--hl = --dx، والإنجليزي بيتعكس لوحده) */
+.hx{--hl:var(--dx)}
+.hx-g{transform:perspective(1050px) rotateX(8deg) rotateY(calc(var(--hl)*24deg)) rotateZ(calc(var(--hl)*-4deg))}
+.hx .scr{inset-inline-end:auto;inset-inline-start:15em}
+.hx-p{inset-inline-end:auto;inset-inline-start:0;animation:none;will-change:transform,opacity}
 /* لو مفيش جافاسكربت أو الحركة مقفولة: المنتجات باينة على طول */
 html:not(.js) .hx-p,html.hxs .hx-p{opacity:1}
 @media (prefers-reduced-motion:reduce){.hx-p{opacity:1}}
