@@ -2441,7 +2441,8 @@ html:not(.js) .hx-p,html.hxs .hx-p{opacity:1}
     // كل كارت بيطلع من جوه الشاشة لبرا ولقدام
     gsap.set(items,{opacity:0,x:-hl*fs*5,z:-fs*6,scale:.88});
     var tl=gsap.timeline({repeat:-1,repeatDelay:.5,delay:.3});
-    tl.to(items,{opacity:1,x:0,z:0,scale:1,duration:.85,ease:'power3.out',stagger:.6})
+    // z موجب = الكارت قدام الشاشة على طول (لو z صفر بيتداخل مع سطح الشاشة ويختفي وراها)
+    tl.to(items,{opacity:1,x:0,z:fs*2.4,scale:1,duration:.85,ease:'power3.out',stagger:.6})
       .to({}, {duration:2.6})
       .to(items.slice().reverse(),{opacity:0,x:-hl*fs*3,z:-fs*4,scale:.94,duration:.55,ease:'power2.in',stagger:.42});
     var io='IntersectionObserver' in window&&new IntersectionObserver(function(es){es[0].isIntersecting?tl.resume():tl.pause()}); io&&io.observe(H);
