@@ -20,14 +20,15 @@
     $$('[data-r]').forEach(function(e){io.observe(e)});
   } else $$('[data-r]').forEach(function(e){e.classList.add('in')});
 
-  /* الأسعار: شهري / سنوي */
-  $$('[data-plans]').forEach(function(w){
-    $$('[data-bill]',w).forEach(function(b){b.addEventListener('click',function(){
-      var on=b.dataset.bill; $$('[data-plans]').forEach(function(x){x.dataset.on=on});
-      $$('[data-bill]').forEach(function(x){var a=x.dataset.bill===on; x.classList.toggle('on',a); x.setAttribute('aria-pressed',a)});
-      $$('.cmp').forEach(function(c){c.dataset.on=on});
-    })});
-  });
+  /* ---------- الأسعار: شهري / سنوي (الرقم بيعد لحد السعر الجديد) ---------- */
+  function numTo(el,b){var a=+el.textContent||b; if(RM||a===b){el.textContent=b;return} var t0=performance.now(),d=700;
+    (function f(t){var k=Math.min(1,(t-t0)/d), e=1-Math.pow(1-k,3); el.textContent=Math.round(a+(b-a)*e); if(k<1) requestAnimationFrame(f)})(t0)}
+  function setBill(on){
+    $$('[data-plans],.cmp,.bill').forEach(function(w){w.dataset.on=on});
+    $$('[data-bill]').forEach(function(x){var a=x.dataset.bill===on; x.classList.toggle('on',a); x.setAttribute('aria-pressed',a)});
+    $$('.plan .num').forEach(function(n){numTo(n,+n.dataset[on])});
+  }
+  $$('[data-bill]').forEach(function(b){b.addEventListener('click',function(){setBill(b.dataset.bill)})});
 
   /* الأسئلة: واحد مفتوح في المرة */
   $$('.fq-list').forEach(function(l){
