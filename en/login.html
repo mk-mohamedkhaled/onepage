@@ -87,10 +87,10 @@
     if(pw.value.length<6) return opBad(pw,'Your password is too short.');
     go.classList.add('load');
     // واجهة بس: مفيش بيانات بتتبعت لأي مكان
-    setTimeout(function(){go.classList.remove('load'); pw.value=''; noteT.textContent='Log in will work once the platform is connected to the server.'; note.classList.add('on')},700);
+    setTimeout(function(){go.classList.remove('load'); pw.value=''; noteT.textContent='Logging in will be available once the platform is connected to the server.'; note.classList.add('on')},700);
   });
-  [].forEach.call(document.querySelectorAll('[data-soc]'),function(b){b.addEventListener('click',function(){noteT.textContent='Signing in with '+b.dataset.soc+' will work once the platform is connected to the server.'; note.classList.add('on')})});
-  $('#forgot').addEventListener('click',function(e){e.preventDefault(); noteT.textContent='Password recovery will work once the platform is connected to the server.'; note.classList.add('on')});
+  [].forEach.call(document.querySelectorAll('[data-soc]'),function(b){b.addEventListener('click',function(){noteT.textContent='Signing in with '+b.dataset.soc+' will be available once the platform is connected to the server.'; note.classList.add('on')})});
+  $('#forgot').addEventListener('click',function(e){e.preventDefault(); noteT.textContent='Password recovery will be available once the platform is connected to the server.'; note.classList.add('on')});
 })();
 </script>
 </body>

@@ -77,8 +77,8 @@
         <!-- 2: البيانات -->
         <form class="st" data-s="2" novalidate>
           <button class="bk" type="button" data-back><svg class="ico"><use href="#i-arrow"/></svg>Back</button>
-          <h1 style="--d:1">Hi <em dir="ltr" id="hi">@you</em>, tell us about you.</h1>
-          <p class="sub" style="--d:2">Your details appear on your page, and it’s where customer orders will reach you.</p>
+          <h1 style="--d:1">Hi <em dir="ltr" id="hi">@you</em>, tell us about yourself.</h1>
+          <p class="sub" style="--d:2">Your details appear on your page and help customer orders reach you.</p>
           <div class="fld" style="--d:3"><input id="n" type="text" placeholder=" " autocomplete="name" maxlength="40" enterkeyhint="next"><label for="n">Full name</label><svg class="ico"><use href="#i-user"/></svg></div>
           <p class="er" role="alert"></p>
           <div class="fld" style="--d:4"><input id="em" type="email" dir="ltr" placeholder=" " autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"><label for="em">Email</label><svg class="ico"><use href="#i-mail"/></svg></div>
@@ -111,7 +111,7 @@
         <div class="st" data-s="4">
           <h1>All set<span id="finN"></span>. Your page is on its way.</h1>
           <p class="sub" style="--d:1">Your link: <b dir="ltr" id="finU"></b></p>
-          <div class="note on" style="--d:2"><i><svg viewBox="0 0 12 12"><path d="M6 2.5v4M6 9.2v.1"/></svg></i><span>Account creation will work once the platform is connected to the server, so your link hasn’t actually been reserved yet.</span></div>
+          <div class="note on" style="--d:2"><i><svg viewBox="0 0 12 12"><path d="M6 2.5v4M6 9.2v.1"/></svg></i><span>Account creation will be available once the platform is connected to the server, so your link hasn’t actually been reserved yet.</span></div>
           <a class="go" href="index.html" style="--d:3;margin-top:14px"><span>Back to home</span></a>
         </div>
       </div>
@@ -195,7 +195,7 @@
     setTimeout(function(){g.classList.remove('load'); pw.value=''; try{sessionStorage.removeItem('op_u')}catch(_){ }
       var first=n.value.trim().split(/\s+/)[0]||''; $('#finN').textContent=first?', '+first:''; $('#finU').textContent='opage.sa/'+u.value; go(4)},700);
   });
-  $$('[data-soc]').forEach(function(b){b.addEventListener('click',function(){$('#noteT').textContent='Signing up with '+b.dataset.soc+' will work once the platform is connected to the server.'; $('#note').classList.add('on')})});
+  $$('[data-soc]').forEach(function(b){b.addEventListener('click',function(){$('#noteT').textContent='Signing up with '+b.dataset.soc+' will be available once the platform is connected to the server.'; $('#note').classList.add('on')})});
   syncU(); syncN();
 })();
 </script>

@@ -1752,6 +1752,17 @@ html[lang=en] .scr-i b{font-size:1.6em;letter-spacing:-.02em}
 html[lang=en] :is(h1,h2,h3,h4){font-weight:800}
 /* جولة 44: زرار اللغة زوّد عرض الهيدر، فبين 1101 و1279 الروابط بتتلم شوية عشان مفيش حاجة تتقص */
 @media (min-width:1101px) and (max-width:1279px){.hdr-in{gap:10px}.nav a{font-size:14px;padding:7px 9px}.hdr-a{gap:6px}.hdr-a .lnk{padding:8px 9px;font-size:14.5px}.hdr-a .btn-sm{padding-inline:16px}}
+/* r45: small phones (<=430): header fits logo + language + CTA + menu without clipping */
+@media (max-width:430px){
+  .hdr-in{padding-inline-start:12px;padding-inline-end:6px}
+  .brand svg,.hdr.stuck .brand svg{height:26px}
+  .hdr-a{gap:6px}
+  .hdr-a>.lng{height:34px;min-width:34px;padding:0 8px;font-size:13px}
+  .hdr-a .btn-sm{padding-inline:12px;font-size:13px;gap:6px}
+  .burger{width:40px;height:40px}
+  .burger i{left:12px;right:12px}.burger i:first-child{top:16px}.burger i:last-child{top:23px}
+  .mopen .burger i:first-child,.mopen .burger i:last-child{top:19px}
+}
 </style>
 <link rel="alternate" hreflang="ar" href="https://mk-mohamedkhaled.github.io/onepage/">
 <link rel="alternate" hreflang="en" href="https://mk-mohamedkhaled.github.io/onepage/en/">
