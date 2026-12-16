@@ -1688,6 +1688,58 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 .plan .btn{margin:clamp(18px,2vw,24px) 0 clamp(22px,2.4vw,30px)}
 .plan-b{box-shadow:0 8px 20px -8px rgba(103,97,255,.6)}
 @media (max-width:640px){.bill button{min-width:104px}.price .num{font-size:60px}}
+
+/* ===================== جولة 42 (طلبات MK 16/12) ===================== */
+/* 1: خلفيات نضيفة: كريمي سادة أو #6761FF سادة باللمعة البيضا الخفيفة بس.
+   السبب في "الباك جراوند الغريبة": اللمعة كانت بتتكرر كبلاطات لأن مقاس شبكة الخلفية القديمة كان لسه شغال عليها */
+.hero,.why,.feat,.end,.sub-hero,.how,.who,.about,.fq,.pr,.pr-cmp,.lg,.ct,.menu,.pre,.pre-l,.pre-c,.panels{background-size:auto;background-repeat:no-repeat;background-position:0 0}
+.hero::before,.sub-hero::before,.fqv-bg::before{content:none}
+.hx-logo,.hx-glow,.hero-sh,.hw-blob,.sh-m,.end-m,.pbg,.plan-g,.ct-g,.fqv-ring{display:none}
+
+/* 2: شاشة الهيرو مايلة للشمال (عكس قبل)، وكل اللي حواليها اتعكس معاها.
+   --hl = اتجاه الميل: في العربي للشمال، ولما تيجي النسخة الإنجليزي بيتعكس لوحده مع --dx */
+.hx{--hl:calc(var(--dx)*-1)}
+.hx-g{transform:perspective(120em) rotateX(7deg) rotateY(calc(var(--hl)*15deg)) rotateZ(calc(var(--hl)*-3deg))}
+.hx .scr{inset-inline-start:auto;inset-inline-end:14em}
+.hx-p{inset-inline-start:auto;inset-inline-end:0;animation:none;will-change:transform,opacity}
+@media (min-width:641px){
+  .ha-bd.b1{inset-inline-end:auto;inset-inline-start:0}
+  .ha-bd.b3{inset-inline-end:auto;inset-inline-start:.6em}
+  .ha-bd.b2{inset-inline-start:auto;inset-inline-end:.4em}
+  .ha-nt{inset-inline-end:auto;inset-inline-start:3.5em}
+}
+/* لو مفيش جافاسكربت أو الحركة مقفولة: المنتجات باينة على طول */
+html:not(.js) .hx-p,html.hxs .hx-p{opacity:1}
+@media (prefers-reduced-motion:reduce){.hx-p{opacity:1}}
+
+/* 4: كيف يشتغل: الشاشة مايلة لليمين أكتر، والمنتجات طالعة لبرا الشاشة لقدام، ودواير زجاج زي الهيرو */
+.hpz{transform:scale(var(--hs,1)) perspective(1050px) rotateX(8deg) rotateY(calc(var(--dx)*24deg)) rotateZ(calc(var(--dx)*-4deg))}
+.how .hp,.how .hp-s{transform-style:preserve-3d}
+.how .hp-s{overflow:visible}
+.how .hp-clip{position:absolute;inset:0;border-radius:30px;overflow:hidden;pointer-events:none}
+.how .hp-card{left:-1.6em;right:-1.6em;height:4.6em;border-radius:1.2em;transform:translateZ(46px);box-shadow:0 1.4em 2.4em -.6em rgba(103,97,255,.38),0 .3em .8em rgba(103,97,255,.12)}
+.how .hp-card:nth-of-type(even){left:-2.4em;right:-.8em}
+
+
+.hw-beams{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.how .hw-stage>.hpw{position:relative;z-index:2}
+.hw-bd{position:absolute;z-index:3;font-size:.86em;animation:hvBob 6.5s ease-in-out infinite;animation-delay:calc(var(--k)*-2.1s)}
+.hw-bd.c1{--s:12.6em;inset-inline-end:-1em;top:3%}
+.hw-bd.c2{--s:13.2em;inset-inline-start:-4.6em;top:35%}
+.hw-bd.c3{--s:12.4em;inset-inline-end:1em;bottom:2%}
+.hw-bd span{max-width:66%}
+.how.static .hw-bd{opacity:0;scale:.6;transition:opacity .7s var(--e) calc(.3s + var(--k)*.12s),scale .9s var(--eb) calc(.3s + var(--k)*.12s)}
+.how.static .hw-stage.in .hw-bd{opacity:1;scale:1}
+/* تابلت وموبايل: مفيش مكان جنب الشاشة، فالدواير في صف تحت الشاشة زي الهيرو في الموبايل */
+@media (max-width:860px){
+  .how .hw-stage{padding-bottom:132px}
+  .hw-bd{font-size:8.6px;--s:12.6em;top:auto;bottom:4px}
+  .hw-bd.c1,.hw-bd.c2,.hw-bd.c3{--s:12.6em;top:auto;bottom:4px;inset-inline-end:auto}
+  .hw-bd.c1{inset-inline-start:calc(50% - 19.5em)}.hw-bd.c2{inset-inline-start:calc(50% - 6.3em)}.hw-bd.c3{inset-inline-start:calc(50% + 6.9em)}
+  .hw-bd span{font-size:1.28em;max-width:72%}
+}
+@media (max-width:400px){.hw-bd{font-size:8px}}
+@media (prefers-reduced-motion:reduce){.hw-bd{animation:none}.how.static .hw-bd{opacity:1;scale:1}}
 </style>
 </head>
 <body>
@@ -1734,7 +1786,6 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 <div class="pre-c" aria-hidden="true"></div>
 <div class="pre-l" aria-hidden="true"></div>
 <div class="pre" id="pre" aria-hidden="true">
-  <i class="pbg"></i><i class="pbg"></i>
   <div class="pre-in">
     <div class="m3w"><div class="orb"><i></i><i></i><i></i></div><div class="m3"><span style="--z:0" class="e"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:1"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:2"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:3"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:4"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:5"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:6"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:7"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:8"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:9"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:10"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:11"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:12"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span><span style="--z:13" class="e"><svg class="b"><use href="#mark"/></svg><svg class="f"><use href="#mark"/></svg></span></div><i class="m3s"></i></div>
     <div class="plg"><svg class="lg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414.29 124.73" role="img" aria-label="One Page">
@@ -1770,7 +1821,6 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 <main id="top">
 <!-- الهيرو: لوجو ثري دي واحد، قدامه شاشة صفحة صانع المحتوى، و4 بوب أب بيطلعوا منها بالتسلسل. الاتجاه كله من --dx (عربي من اليمين / إنجليزي من اليسار) -->
 <section class="hero">
-  <div class="hero-sh"></div>
   <div class="w hero-in"><div class="hero-t">
     <h1><span class="ln"><span>جمهورك يتابعك،</span></span><span class="ln"><span>ليش ما يصير</span></span><span class="ln"><span><em>مصدر دخلك؟</em></span></span></h1>
     <p class="sub" data-h style="--d:1">عندك خبرة، مهارة، أو محتوى يستفيد منه جمهورك؟ ون بيج تخليك تعرض منتجاتك الرقمية وخدماتك، وتستقبل الحجوزات والمدفوعات من صفحة وحدة.</p>
@@ -1782,9 +1832,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
     <div class="pays" data-h style="--d:4"><b>خيارات دفع تناسب الجميع</b><span class="pl"><img class="p-mada" src="assets/pay-mada.svg" alt="مدى"></span><span class="pl"><img class="p-visa" src="assets/pay-visa.svg" alt="Visa"></span><span class="pl"><img class="p-mc" src="assets/pay-mc.svg" alt="Mastercard"></span><span class="pl"><img class="p-apple" src="assets/pay-apple.svg" alt="Apple Pay"></span><span class="pl"><img class="p-tabby" src="assets/pay-tabby.svg" alt="Tabby"></span><span class="pl"><img class="p-tamara" src="assets/pay-tamara.svg" alt="Tamara"></span></div>
   </div>
     <div class="hx" aria-hidden="true">
-      <img class="hx-logo" src="assets/logo-3d.webp" alt="" width="961" height="1000">
       <!-- الحاجات اللي حوالين الشاشة (رجعت من نسخة 1-أ، طلب العميل 14/12): نور ورا الشاشة، أشعة، 3 دواير زجاج برسمة لكل فئة، وإشعار طلب جديد -->
-      <i class="hx-glow"></i>
       <svg class="hx-beams"></svg>
       <div class="ha-bd b1" style="--k:0"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><rect class="xw" x="4" y="9" width="56" height="48" rx="10"/><path class="xp" d="M14 9h36a10 10 0 0 1 10 10v5H4v-5A10 10 0 0 1 14 9z"/><rect class="xk" x="17" y="3" width="6" height="12" rx="3"/><rect class="xk" x="41" y="3" width="6" height="12" rx="3"/><rect class="xg" x="12" y="29" width="10" height="6" rx="2"/><rect class="xg" x="27" y="29" width="10" height="6" rx="2"/><rect class="xg" x="42" y="29" width="10" height="6" rx="2"/><rect class="xg" x="12" y="38" width="10" height="6" rx="2"/><rect class="xl" x="27" y="38" width="10" height="6" rx="2"/><rect class="xg" x="42" y="38" width="10" height="6" rx="2"/><rect class="xg" x="12" y="47" width="10" height="6" rx="2"/><rect class="xg" x="27" y="47" width="10" height="6" rx="2"/><rect class="xg" x="42" y="47" width="10" height="6" rx="2"/><path class="xk xs" d="M29.4 41.2l2.1 1.7 3.9-3.6"/></svg><span>حجوزات</span></div>
       <div class="ha-bd b2" style="--k:1"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><defs><linearGradient id="ilp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C87FF"/><stop offset="1" stop-color="#6761FF"/></linearGradient></defs><rect x="3" y="17" width="50" height="38" rx="9" fill="url(#ilp)"/><circle class="xl" cx="28" cy="36" r="10"/><path class="xk" d="M25 31.5v9l7.5-4.5z"/><path class="xk" d="M46 3l16 7-16 7-16-7z"/><path class="xk" d="M37 13.5v6c0 2.5 4 4.5 9 4.5s9-2 9-4.5v-6l-9 4z"/><path class="xls" d="M60 10.5v8"/><circle class="xl" cx="60" cy="20" r="2.2"/></svg><span>دورات تدريبية</span></div>
@@ -1802,7 +1850,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 </section>
 
 <!-- تعرّف على ون بيج -->
-<section class="sec about gridbg" id="about"><div class="w about-in">
+<section class="sec about" id="about"><div class="w about-in">
   <div>
     <span class="eye" data-r><i></i>تعرّف على ون بيج</span>
     <h2 data-r style="--d:1">عندك شيء تقدمه؟ خلّ الناس تقدر <em>تشتريه بسهولة.</em></h2>
@@ -1821,7 +1869,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 </div></section>
 
 <!-- ليش ون بيج -->
-<section class="sec why gridbg on-d" id="why"><div class="w">
+<section class="sec why on-d" id="why"><div class="w">
   <div class="why-h">
     <div><span class="eye l" data-r><i></i>ليش ون بيج؟</span>
       <h2 data-r style="--d:1">عندك الجمهور والخبرة، بس هل عندك <em>المكان المناسب للبيع؟</em></h2></div>
@@ -1868,7 +1916,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 </div></section>
 
 <!-- كيف يشتغل: القسم الوحيد المربوط بالسكرول -->
-<section class="how gridbg" id="how"><div class="how-pin" id="howPin"><div class="w">
+<section class="how" id="how"><div class="how-pin" id="howPin"><div class="w">
   <div class="how-top">
     <h2>كيف يشتغل <em>ون بيج؟</em></h2>
     <p>مع ون بيج، تقدر تجمع كل خطوات مشروعك في منصة وحدة؛ من تجهيز منتجاتك وعرضها، إلى التسويق لها وبيعها وتقديمها لعملائك.</p>
@@ -1883,18 +1931,18 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
       <div class="hw-s"><h3><b>5</b>قدّم خدماتك وتابع طلباتك</h3><div class="x"><p>تابع طلبات عملائك وحجوزاتهم من مكان واحد، وخلّ كل خطوة في عملية البيع أوضح وأسهل في الإدارة.</p></div></div>
     </div>
     <div class="hw-stage" aria-hidden="true">
-      <div class="hw-blob cut"></div>
-      <div class="hpw"><div class="hpz"><div class="hp" id="hp"><i class="hp-b" style="left:-3px;top:128px;height:30px"></i><i class="hp-b" style="left:-3px;top:184px;height:54px"></i><i class="hp-b" style="left:-3px;top:250px;height:54px"></i><i class="hp-b" style="right:-3px;top:206px;height:88px"></i><div class="hp-s">
+      <svg class="hw-beams"></svg>
+      <div class="ha-bd hw-bd c1" style="--k:0"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><rect class="xw" x="4" y="12" width="52" height="40" rx="10"/><rect class="xp" x="11" y="24" width="38" height="16" rx="8"/><circle cx="19" cy="32" r="4" fill="#fff"/><path class="xls" d="M27 32h15"/><circle class="xl" cx="52" cy="13" r="10"/><path class="xs" d="M48 15l7-7M50 8h5v5"/></svg><span>مشاركة الرابط</span></div>
+      <div class="ha-bd hw-bd c2" style="--k:1"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><path class="xp" d="M12 20h36l3 32a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z"/><path class="xs" d="M21 25v-7a9 9 0 0 1 18 0v7" style="stroke:#fff"/><rect class="xw" x="17" y="33" width="22" height="5" rx="2.5"/><rect class="xw" x="17" y="42" width="14" height="5" rx="2.5"/><circle class="xl" cx="50" cy="15" r="10"/><path class="xs" d="M45.5 15.2l3.2 3.2 5.8-6"/></svg><span>طلب جديد</span></div>
+      <div class="ha-bd hw-bd c3" style="--k:2"><svg class="il" viewBox="0 0 64 60" aria-hidden="true"><rect class="xw" x="4" y="14" width="50" height="34" rx="8"/><rect class="xp" x="4" y="22" width="50" height="8"/><rect class="xl" x="11" y="36" width="11" height="7" rx="2"/><rect class="xg" x="27" y="38" width="18" height="4" rx="2"/><circle class="xl" cx="50" cy="44" r="11"/><circle cx="50" cy="44" r="6.5" fill="none" stroke="#111" stroke-width="2.2"/><path class="xs" d="M50 40.5v7"/></svg><span>المدفوعات</span></div>
+      <div class="hpw"><div class="hpz"><div class="hp" id="hp"><i class="hp-b" style="left:-3px;top:128px;height:30px"></i><i class="hp-b" style="left:-3px;top:184px;height:54px"></i><i class="hp-b" style="left:-3px;top:250px;height:54px"></i><i class="hp-b" style="right:-3px;top:206px;height:88px"></i><div class="hp-s"><div class="hp-clip">
         <div class="hp-sk"><i></i><div><u></u><u></u></div></div><i class="hp-slot" style="top:12.9em"></i><i class="hp-slot" style="top:17.9em"></i><i class="hp-slot" style="top:22.9em"></i><i class="hp-slot" style="top:27.9em"></i>
         <div class="hp-cover"></div><div class="hp-notch"></div><div class="hp-sbar"><b>9:41</b><span><i class="sg"><u></u><u></u><u></u><u></u></i><i class="bt"></i></span></div>
         <div class="hp-av"><svg><use href="#mark"/></svg></div>
         <div class="hp-who"><b>محمد</b><span>صانع محتوى · مدرّب</span></div>
         <div class="hp-link">opage.sa/yourname</div>
         <div class="hp-lbl">منتجاتي وخدماتي</div>
-        <div class="hp-card" style="top:12.9em"><div class="ic"><svg class="ico"><use href="#i-play"/></svg></div><div class="tx"><b>دورة تدريبية</b><span>دورة مسجّلة</span></div><div class="hp-pr">299 ر.س</div></div>
-        <div class="hp-card" style="top:17.9em"><div class="ic"><svg class="ico"><use href="#i-cal"/></svg></div><div class="tx"><b>جلسة استشارية</b><span>حجز موعد</span></div><div class="hp-pr">149 ر.س</div></div>
-        <div class="hp-card" style="top:22.9em"><div class="ic"><svg class="ico"><use href="#i-grid"/></svg></div><div class="tx"><b>قالب جاهز</b><span>تحميل فوري</span></div><div class="hp-pr">49 ر.س</div></div>
-        <div class="hp-card" style="top:27.9em"><div class="ic"><svg class="ico"><use href="#i-book"/></svg></div><div class="tx"><b>كتاب إلكتروني</b><span>منتج رقمي</span></div><div class="hp-pr">39 ر.س</div></div>
+        
         <div class="hp-buy">اشترِ الآن</div>
         <i class="hp-glass"></i><i class="hp-home"></i>
         <div class="hp-orders"><h5>طلباتك اليوم<i></i></h5>
@@ -1902,12 +1950,17 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
           <div class="hp-or"><u><svg class="ico"><use href="#i-cal"/></svg></u>جلسة استشارية<span>حجز مؤكد</span></div>
           <div class="hp-or"><u><svg class="ico"><use href="#i-file"/></svg></u>قالب جاهز<span>تم التسليم</span></div>
         </div>
+      </div>
+        <div class="hp-card" style="top:12.9em"><div class="ic"><svg class="ico"><use href="#i-play"/></svg></div><div class="tx"><b>دورة تدريبية</b><span>دورة مسجّلة</span></div><div class="hp-pr">299 ر.س</div></div>
+        <div class="hp-card" style="top:17.9em"><div class="ic"><svg class="ico"><use href="#i-cal"/></svg></div><div class="tx"><b>جلسة استشارية</b><span>حجز موعد</span></div><div class="hp-pr">149 ر.س</div></div>
+        <div class="hp-card" style="top:22.9em"><div class="ic"><svg class="ico"><use href="#i-grid"/></svg></div><div class="tx"><b>قالب جاهز</b><span>تحميل فوري</span></div><div class="hp-pr">49 ر.س</div></div>
+        <div class="hp-card" style="top:27.9em"><div class="ic"><svg class="ico"><use href="#i-book"/></svg></div><div class="tx"><b>كتاب إلكتروني</b><span>منتج رقمي</span></div><div class="hp-pr">39 ر.س</div></div>
       </div></div></div></div>
-      <span class="hw-share" data-x="-200" data-y="-150"><img class="bi" src="assets/soc-tiktok.svg" alt="">رابط البايو</span>
-      <span class="hw-share" data-x="210" data-y="-40"><img class="bi" src="assets/soc-ig.svg" alt="">الستوري</span>
-      <span class="hw-share" data-x="-190" data-y="110"><img class="bi" src="assets/soc-wa.svg" alt="">الرسائل</span>
-      <span class="hw-toast" data-x="205" data-y="-170"><svg class="ico"><use href="#i-bag"/></svg>طلب جديد</span>
-      <span class="hw-toast" data-x="-205" data-y="30"><svg class="ico"><use href="#i-cal"/></svg>حجز جديد</span>
+      <span class="hw-share" data-x="-215" data-y="-55"><img class="bi" src="assets/soc-tiktok.svg" alt="">رابط البايو</span>
+      <span class="hw-share" data-x="200" data-y="-175"><img class="bi" src="assets/soc-ig.svg" alt="">الستوري</span>
+      <span class="hw-share" data-x="225" data-y="238"><img class="bi" src="assets/soc-wa.svg" alt="">الرسائل</span>
+      <span class="hw-toast" data-x="205" data-y="-160"><svg class="ico"><use href="#i-bag"/></svg>طلب جديد</span>
+      <span class="hw-toast" data-x="-210" data-y="50"><svg class="ico"><use href="#i-cal"/></svg>حجز جديد</span>
     </div>
   </div>
 </div></div></section>
@@ -1930,7 +1983,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 </div></section>
 
 <!-- من يقدر يستفيد -->
-<section class="sec who gridbg" id="who"><div class="w">
+<section class="sec who" id="who"><div class="w">
   <div class="who-h">
     <h2 data-r>من يقدر يستفيد من <em>ون بيج؟</em></h2>
     <p class="lead" data-r style="--d:2">أي مؤثر عالسوشال ميديا كهاوي أو كخبير يقدر يستفيد من ون بيج.</p>
@@ -1966,17 +2019,17 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 
 <!-- الأسعار: ملخص الباقتين (الأسعار من opage.sa)، والتفاصيل كاملة في صفحة الأسعار -->
 <section class="sec pr" id="pricing"><div class="w">
-  <div class="pr-w" data-plans data-on="m"><div class="pr-h"><span class="eye" data-r><i></i>الأسعار</span><h2 data-r style="--d:1">أسعار بسيطة <em>وشفافة</em></h2><p class="lead" data-r style="--d:2">اختر الباقة المناسبة لاحتياجات عملك وابدأ البيع اليوم.</p><div class="pr-tg" data-r style="--d:3"><div class="bill" role="group" aria-label="مدة الاشتراك"><i class="bill-k" aria-hidden="true"></i><button type="button" data-bill="m" class="on" aria-pressed="true">شهري</button><button type="button" data-bill="y" aria-pressed="false">سنوي<small>وفّر 20%</small></button></div></div></div><div class="plans"><article class="plan basic" data-r style="--d:0"><i class="plan-g" aria-hidden="true"></i><header><h3>ون بيج الأساسية</h3><p>كل ما تحتاجه لبدء البيع عبر الإنترنت</p></header><div class="price"><b class="num" data-m="99" data-y="79">99</b><span class="cur"><i>ر.س</i><small>/شهر</small></span><s class="was" aria-hidden="true">99 ر.س</s></div><p class="pnote"><span class="py">تُدفع 948 ر.س سنوياً</span></p><a class="btn btn-p" href="signup.html">ابدأ الآن<svg class="ico"><use href="#i-arrow"/></svg></a><ul class="pf"><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>المنتجات المنشورة: غير محدود</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>بيع المنتجات الرقمية</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>تقديم الاستشارات</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>تقديم الخدمات</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>الكوبونات والعروض الترويجية</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>مساحة التخزين: 5 جيجابايت</span></li></ul></article><article class="plan pro" data-r style="--d:1"><span class="plan-b">الأكثر شعبية</span><i class="plan-g" aria-hidden="true"></i><header><h3>ون بيج الاحترافية</h3><p>أدوات متقدمة للأعمال المتنامية</p></header><div class="price"><b class="num" data-m="299" data-y="239">299</b><span class="cur"><i>ر.س</i><small>/شهر</small></span><s class="was" aria-hidden="true">299 ر.س</s></div><p class="pnote"><span class="py">تُدفع 2868 ر.س سنوياً</span></p><a class="btn btn-l" href="signup.html">ابدأ الآن<svg class="ico"><use href="#i-arrow"/></svg></a><ul class="pf"><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>المنتجات المنشورة: غير محدود</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>مساحة التخزين: 20 جيجابايت</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>دعم ذو أولوية</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>تقارير المبيعات</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>ربط المساعد الذكي (ChatGPT و Claude)</span></li><li class="s"><i class="st s"><svg class="ico"><use href="#i-cal"/></svg></i><span>التسويق بالعمولة</span><em class="soon">قريبًا</em></li></ul></article></div></div>
+  <div class="pr-w" data-plans data-on="m"><div class="pr-h"><span class="eye" data-r><i></i>الأسعار</span><h2 data-r style="--d:1">أسعار بسيطة <em>وشفافة</em></h2><p class="lead" data-r style="--d:2">اختر الباقة المناسبة لاحتياجات عملك وابدأ البيع اليوم.</p><div class="pr-tg" data-r style="--d:3"><div class="bill" role="group" aria-label="مدة الاشتراك"><i class="bill-k" aria-hidden="true"></i><button type="button" data-bill="m" class="on" aria-pressed="true">شهري</button><button type="button" data-bill="y" aria-pressed="false">سنوي<small>وفّر 20%</small></button></div></div></div><div class="plans"><article class="plan basic" data-r style="--d:0"><header><h3>ون بيج الأساسية</h3><p>كل ما تحتاجه لبدء البيع عبر الإنترنت</p></header><div class="price"><b class="num" data-m="99" data-y="79">99</b><span class="cur"><i>ر.س</i><small>/شهر</small></span><s class="was" aria-hidden="true">99 ر.س</s></div><p class="pnote"><span class="py">تُدفع 948 ر.س سنوياً</span></p><a class="btn btn-p" href="signup.html">ابدأ الآن<svg class="ico"><use href="#i-arrow"/></svg></a><ul class="pf"><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>المنتجات المنشورة: غير محدود</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>بيع المنتجات الرقمية</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>تقديم الاستشارات</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>تقديم الخدمات</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>الكوبونات والعروض الترويجية</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>مساحة التخزين: 5 جيجابايت</span></li></ul></article><article class="plan pro" data-r style="--d:1"><span class="plan-b">الأكثر شعبية</span><header><h3>ون بيج الاحترافية</h3><p>أدوات متقدمة للأعمال المتنامية</p></header><div class="price"><b class="num" data-m="299" data-y="239">299</b><span class="cur"><i>ر.س</i><small>/شهر</small></span><s class="was" aria-hidden="true">299 ر.س</s></div><p class="pnote"><span class="py">تُدفع 2868 ر.س سنوياً</span></p><a class="btn btn-l" href="signup.html">ابدأ الآن<svg class="ico"><use href="#i-arrow"/></svg></a><ul class="pf"><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>المنتجات المنشورة: غير محدود</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>مساحة التخزين: 20 جيجابايت</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>دعم ذو أولوية</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>تقارير المبيعات</span></li><li class="y"><i class="st y"><svg class="ico"><use href="#i-check"/></svg></i><span>ربط المساعد الذكي (ChatGPT و Claude)</span></li><li class="s"><i class="st s"><svg class="ico"><use href="#i-cal"/></svg></i><span>التسويق بالعمولة</span><em class="soon">قريبًا</em></li></ul></article></div></div>
   <div class="pr-more" data-r><a class="btn btn-p" href="pricing.html">قارن كل مزايا الباقات<svg class="ico"><use href="#i-arrow"/></svg></a></div>
 </div></section>
 
 <!-- الأسئلة الشائعة -->
-<section class="sec fq gridbg" id="faq"><div class="w fq-in">
+<section class="sec fq" id="faq"><div class="w fq-in">
   <aside class="fq-side">
     <h2 data-r>الأسئلة <em>الشائعة</em></h2>
     <!-- صورة تحت العنوان (طلب العميل 14/12): مشهد بهوية ون بيج (اللوجو الـ3D) وحواليه أسئلة طايرة ورد ون بيج، من غير صور أشخاص -->
     <figure class="fqv" data-r style="--d:1" aria-hidden="true">
-      <i class="fqv-bg"></i><i class="fqv-ring"></i>
+      <i class="fqv-bg"></i>
       <img class="fqv-lg" src="assets/logo-3d.webp" alt="" width="961" height="1000" loading="lazy">
       <span class="fqv-q q1"><svg class="ico"><use href="#i-q"/></svg>كيف تعمل منصة ون بيج؟</span>
       <span class="fqv-q q2"><svg class="ico"><use href="#i-q"/></svg>ما طرق الدفع المتاحة لعملائي؟</span>
@@ -1999,9 +2052,8 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 </div></section>
 
 <!-- الختام -->
-<section class="sec end gridbg on-d"><div class="w">
+<section class="sec end on-d"><div class="w">
   <div class="end-in">
-    <div class="end-m" aria-hidden="true"><svg><use href="#mark"/></svg></div>
     <h2 data-r style="--d:1">الحين تقدر تحول جمهورك <em>لعالم أعمالك.</em></h2>
     <p data-r style="--d:2">انضم لنا وارفع مصادر دخلك.</p>
     <form class="claim" data-claim data-r style="--d:3" novalidate>
@@ -2240,8 +2292,8 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
   function sizeHow(){var h=$('#how'), ph=matchMedia('(max-width:640px)').matches, s=Math.min(1,(W.innerHeight*(ph?.47:.6))/592,(W.innerWidth*(ph?.56:.34))/288); h.style.setProperty('--hs',Math.max(.4,s).toFixed(3))}
   sizeHow(); onW(sizeHow);
   // في الوضع الثابت (موبايل وتابلت) الشاشة بتدخل من الجنب أول ما تظهر
-  function hpIn(){var w=$('.hpw'); if(!w) return; if(!('IntersectionObserver' in W)){w.classList.add('in');return}
-    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){w.classList.add('in'); o.disconnect()}},{threshold:.2}); o.observe(w)}
+  function hpIn(){var w=$('.hpw'); if(!w) return; if(!('IntersectionObserver' in W)){w.classList.add('in'); w.parentNode.classList.add('in');return}
+    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){w.classList.add('in'); w.parentNode.classList.add('in'); o.disconnect()}},{threshold:.2}); o.observe(w)}
   function initHow(){
     var how=$('#how');
     if(RM||!W.gsap||!W.ScrollTrigger){how.classList.add('static'); hpIn(); initLenis(); return}
@@ -2257,6 +2309,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
     // الشاشة بتدخل من الجنب (من ناحية مكانها) لحد ما القسم يتثبت
     var dx=parseFloat(getComputedStyle(R).getPropertyValue('--dx'))||1;
     gsap.fromTo('.hpw',{x:function(){return -dx*Math.min(W.innerWidth*.28,420)},opacity:0},{x:0,opacity:1,ease:'power3.out',scrollTrigger:{trigger:how,start:'top 92%',end:'top 22%',scrub:.8}});
+    gsap.fromTo('.hw-bd',{opacity:0,scale:.55},{opacity:1,scale:1,stagger:.08,ease:'back.out(1.6)',scrollTrigger:{trigger:how,start:'top 70%',end:'top 20%',scrub:.8}});
     var steps=$$('.hw-s',how), rail=$('#hwRail'), cur=-1, k=(parseFloat(how.style.getPropertyValue('--hs'))||1)*1.02;
     function set(i){if(i===cur)return;cur=i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)})}
     var px=function(i,el){var v=+el.dataset.x*k, r=el.getBoundingClientRect(), w=el.offsetWidth, c=r.left+r.width/2-w/2-(+gsap.getProperty(el,'x')||0); return Math.max(26-c,Math.min(D.documentElement.clientWidth-26-w-c,v))}, py=function(i,el){return +el.dataset.y*k};
@@ -2269,7 +2322,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
     var tl=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:how,start:function(){return 'top top+='+pinTop},end:function(){return 'bottom bottom-='+pinTop},scrub:1,invalidateOnRefresh:true,onRefreshInit:fitPin,
       onUpdate:function(st){set(Math.min(4,Math.floor(st.progress*4.999)));rail.style.setProperty('--p',st.progress.toFixed(4))}}});
     // 1: المنتجات بتدخل
-    tl.fromTo('.hp-card',{xPercent:function(i){return i%2?-130:130},opacity:0,rotate:function(i){return i%2?-9:9}},{xPercent:0,opacity:1,rotate:0,duration:.5,stagger:.11},.05)
+    tl.fromTo('.hp-card',{xPercent:function(i){return i%2?-130:130},z:-60,opacity:0,rotate:function(i){return i%2?-9:9}},{xPercent:0,z:46,opacity:1,rotate:0,duration:.5,stagger:.11},.05)
     // 2: الصفحة بتاخد هويتك
       .fromTo('.hp-cover',{scaleY:0},{scaleY:1,duration:.4},1.02)
       .fromTo('.hp-av',{scale:0},{scale:1,duration:.35,ease:'back.out(2)'},1.22)
@@ -2286,6 +2339,7 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
     // 5: الطلبات بتوصل
       .to('.hw-share',{opacity:0,scale:.5,duration:.25,stagger:.05,ease:'power2.in'},4.0)
       .to('#hp',{rotate:-2,scale:1,duration:.5,ease:'power2.inOut'},4.02)
+      .to('.hp-card',{z:0,opacity:0,duration:.3,stagger:.04,ease:'power2.in'},4.02)
       .fromTo('.hp-orders',{yPercent:105},{yPercent:0,duration:.45},4.12)
       .fromTo('.hp-or',{opacity:0,x:22},{opacity:1,x:0,duration:.3,stagger:.12},4.36)
       .fromTo('.hw-toast',{scale:0,opacity:0,x:0,y:0},{scale:1,opacity:1,x:px,y:py,duration:.4,stagger:.16,ease:'back.out(1.8)'},4.42);
@@ -2342,7 +2396,23 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
   var R=document.documentElement, RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var scr=H.querySelector('.scr'), sv=H.querySelector('.hx-beams');
   // كل شعاع بيطلع من نص الدايرة ويروح لنص الشاشة (مثلث نور بيدوب)
+  // نفس الدالة بترسم أشعة قسم "كيف يشتغل" (op = شفافية الشعاع)
+  function rays(box,target,svg,sel,id,op){
+    var h=box.getBoundingClientRect(), s=target.getBoundingClientRect(); if(!h.width||!svg||!s.width) return null;
+    var sx=s.left-h.left+s.width/2, sy=s.top-h.top+s.height*.4, out='<defs>', poly='';
+    svg.setAttribute('viewBox','0 0 '+h.width.toFixed(1)+' '+h.height.toFixed(1));
+    [].forEach.call(box.querySelectorAll(sel),function(b,i){
+      if(!b.offsetWidth) return;
+      var cx=b.offsetLeft+b.offsetWidth/2, cy=b.offsetTop+b.offsetHeight/2, dx=sx-cx, dy=sy-cy, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L, r=b.offsetWidth*.42, q=r*.18;
+      out+='<linearGradient id="'+id+i+'" gradientUnits="userSpaceOnUse" x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+sx.toFixed(1)+'" y2="'+sy.toFixed(1)+'"><stop offset="0" stop-color="'+(op.c||'#fff')+'" stop-opacity="'+op.a+'"/><stop offset=".85" stop-color="'+(op.c||'#fff')+'" stop-opacity="0"/></linearGradient>';
+      poly+='<polygon fill="url(#'+id+i+')" points="'+[cx+nx*r,cy+ny*r,sx+nx*q,sy+ny*q,sx-nx*q,sy-ny*q,cx-nx*r,cy-ny*r].map(function(v){return v.toFixed(1)}).join(' ')+'"/>';
+    });
+    svg.innerHTML=out+'</defs>'+poly; return {sx:sx,sy:sy};
+  }
+  var HW=document.querySelector('.hw-stage');
+  function howRays(){if(HW) rays(HW,HW.querySelector('.hp-s'),HW.querySelector('.hw-beams'),'.hw-bd','wb',{a:.32,c:'#6761FF'})}
   function beams(){
+    howRays();
     var h=H.getBoundingClientRect(), s=scr.getBoundingClientRect(); if(!h.width||!sv) return;
     var sx=s.left-h.left+s.width/2, sy=s.top-h.top+s.height*.4, out='<defs>', poly='';
     sv.setAttribute('viewBox','0 0 '+h.width.toFixed(1)+' '+h.height.toFixed(1));
@@ -2360,14 +2430,30 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
     });
   }
   var t; beams(); addEventListener('resize',function(){clearTimeout(t); t=setTimeout(beams,150)}); addEventListener('load',beams); if(document.fonts) document.fonts.ready.then(beams);
-  if(RM) return;
+  // أشعة كيف يشتغل بتتحسب تاني لما القسم يظهر (الشاشة بتتحرك مع السكرول)
+  if(HW&&'IntersectionObserver' in window) new IntersectionObserver(function(es){if(es[0].isIntersecting) setTimeout(howRays,900)},{threshold:.3}).observe(HW);
+  if(RM){R.classList.add('hxs'); return}
+  // المنتجات حوالين الشاشة: بتظهر واحد ورا التاني 1، 2، 3، 4، تقف شوية، وبعدين تختفي بالعكس 4، 3، 2، 1 وتعيد
+  function loop(){
+    if(!window.gsap){R.classList.add('hxs'); return}
+    var items=[].slice.call(H.querySelectorAll('.hx-p')), fs=parseFloat(getComputedStyle(H).fontSize)||10,
+        hl=-(parseFloat(getComputedStyle(R).getPropertyValue('--dx'))||1); // اتجاه ميل الشاشة
+    // كل كارت بيطلع من جوه الشاشة لبرا ولقدام
+    gsap.set(items,{opacity:0,x:-hl*fs*5,z:-fs*6,scale:.88});
+    var tl=gsap.timeline({repeat:-1,repeatDelay:.5,delay:.3});
+    tl.to(items,{opacity:1,x:0,z:0,scale:1,duration:.85,ease:'power3.out',stagger:.6})
+      .to({}, {duration:2.6})
+      .to(items.slice().reverse(),{opacity:0,x:-hl*fs*3,z:-fs*4,scale:.94,duration:.55,ease:'power2.in',stagger:.42});
+    var io='IntersectionObserver' in window&&new IntersectionObserver(function(es){es[0].isIntersecting?tl.resume():tl.pause()}); io&&io.observe(H);
+    window.__hxtl=tl;
+  }
   // إشعار "طلب جديد" بيتنقل بين المنتجات اللي في الشاشة
   var vis=true; if('IntersectionObserver' in window) new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(H);
   var nt=H.querySelector('.ha-nt'), nm=nt&&nt.querySelector('span'), names=[].map.call(H.querySelectorAll('.hx-p:not(.ok) b'),function(b){return b.textContent}), i=0;
   if(!nt||!names.length) return;
   function step(){nm.textContent=names[i]; nt.classList.remove('ping'); void nt.offsetWidth; nt.classList.add('ping'); i=(i+1)%names.length}
   function whenGo(cb){if(R.classList.contains('go')) return cb(); var mo=new MutationObserver(function(){if(R.classList.contains('go')){mo.disconnect();cb()}}); mo.observe(R,{attributes:true,attributeFilter:['class']})}
-  whenGo(function(){setTimeout(function(){beams(); step(); setInterval(function(){if(vis&&!document.hidden) step()},2800)},2200)});
+  whenGo(function(){if(window.gsap) loop(); else addEventListener('load',loop); setTimeout(function(){beams(); step(); setInterval(function(){if(vis&&!document.hidden) step()},2800)},2200)});
 })();
 </script>
 </body>

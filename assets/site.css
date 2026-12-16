@@ -1664,3 +1664,55 @@ html[dir=rtl] .plan.pro{background:radial-gradient(110% 80% at 0 0,rgba(255,255,
 .plan .btn{margin:clamp(18px,2vw,24px) 0 clamp(22px,2.4vw,30px)}
 .plan-b{box-shadow:0 8px 20px -8px rgba(103,97,255,.6)}
 @media (max-width:640px){.bill button{min-width:104px}.price .num{font-size:60px}}
+
+/* ===================== جولة 42 (طلبات MK 16/12) ===================== */
+/* 1: خلفيات نضيفة: كريمي سادة أو #6761FF سادة باللمعة البيضا الخفيفة بس.
+   السبب في "الباك جراوند الغريبة": اللمعة كانت بتتكرر كبلاطات لأن مقاس شبكة الخلفية القديمة كان لسه شغال عليها */
+.hero,.why,.feat,.end,.sub-hero,.how,.who,.about,.fq,.pr,.pr-cmp,.lg,.ct,.menu,.pre,.pre-l,.pre-c,.panels{background-size:auto;background-repeat:no-repeat;background-position:0 0}
+.hero::before,.sub-hero::before,.fqv-bg::before{content:none}
+.hx-logo,.hx-glow,.hero-sh,.hw-blob,.sh-m,.end-m,.pbg,.plan-g,.ct-g,.fqv-ring{display:none}
+
+/* 2: شاشة الهيرو مايلة للشمال (عكس قبل)، وكل اللي حواليها اتعكس معاها.
+   --hl = اتجاه الميل: في العربي للشمال، ولما تيجي النسخة الإنجليزي بيتعكس لوحده مع --dx */
+.hx{--hl:calc(var(--dx)*-1)}
+.hx-g{transform:perspective(120em) rotateX(7deg) rotateY(calc(var(--hl)*15deg)) rotateZ(calc(var(--hl)*-3deg))}
+.hx .scr{inset-inline-start:auto;inset-inline-end:14em}
+.hx-p{inset-inline-start:auto;inset-inline-end:0;animation:none;will-change:transform,opacity}
+@media (min-width:641px){
+  .ha-bd.b1{inset-inline-end:auto;inset-inline-start:0}
+  .ha-bd.b3{inset-inline-end:auto;inset-inline-start:.6em}
+  .ha-bd.b2{inset-inline-start:auto;inset-inline-end:.4em}
+  .ha-nt{inset-inline-end:auto;inset-inline-start:3.5em}
+}
+/* لو مفيش جافاسكربت أو الحركة مقفولة: المنتجات باينة على طول */
+html:not(.js) .hx-p,html.hxs .hx-p{opacity:1}
+@media (prefers-reduced-motion:reduce){.hx-p{opacity:1}}
+
+/* 4: كيف يشتغل: الشاشة مايلة لليمين أكتر، والمنتجات طالعة لبرا الشاشة لقدام، ودواير زجاج زي الهيرو */
+.hpz{transform:scale(var(--hs,1)) perspective(1050px) rotateX(8deg) rotateY(calc(var(--dx)*24deg)) rotateZ(calc(var(--dx)*-4deg))}
+.how .hp,.how .hp-s{transform-style:preserve-3d}
+.how .hp-s{overflow:visible}
+.how .hp-clip{position:absolute;inset:0;border-radius:30px;overflow:hidden;pointer-events:none}
+.how .hp-card{left:-1.6em;right:-1.6em;height:4.6em;border-radius:1.2em;transform:translateZ(46px);box-shadow:0 1.4em 2.4em -.6em rgba(103,97,255,.38),0 .3em .8em rgba(103,97,255,.12)}
+.how .hp-card:nth-of-type(even){left:-2.4em;right:-.8em}
+
+
+.hw-beams{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.how .hw-stage>.hpw{position:relative;z-index:2}
+.hw-bd{position:absolute;z-index:3;font-size:.86em;animation:hvBob 6.5s ease-in-out infinite;animation-delay:calc(var(--k)*-2.1s)}
+.hw-bd.c1{--s:12.6em;inset-inline-end:-1em;top:3%}
+.hw-bd.c2{--s:13.2em;inset-inline-start:-4.6em;top:35%}
+.hw-bd.c3{--s:12.4em;inset-inline-end:1em;bottom:2%}
+.hw-bd span{max-width:66%}
+.how.static .hw-bd{opacity:0;scale:.6;transition:opacity .7s var(--e) calc(.3s + var(--k)*.12s),scale .9s var(--eb) calc(.3s + var(--k)*.12s)}
+.how.static .hw-stage.in .hw-bd{opacity:1;scale:1}
+/* تابلت وموبايل: مفيش مكان جنب الشاشة، فالدواير في صف تحت الشاشة زي الهيرو في الموبايل */
+@media (max-width:860px){
+  .how .hw-stage{padding-bottom:132px}
+  .hw-bd{font-size:8.6px;--s:12.6em;top:auto;bottom:4px}
+  .hw-bd.c1,.hw-bd.c2,.hw-bd.c3{--s:12.6em;top:auto;bottom:4px;inset-inline-end:auto}
+  .hw-bd.c1{inset-inline-start:calc(50% - 19.5em)}.hw-bd.c2{inset-inline-start:calc(50% - 6.3em)}.hw-bd.c3{inset-inline-start:calc(50% + 6.9em)}
+  .hw-bd span{font-size:1.28em;max-width:72%}
+}
+@media (max-width:400px){.hw-bd{font-size:8px}}
+@media (prefers-reduced-motion:reduce){.hw-bd{animation:none}.how.static .hw-bd{opacity:1;scale:1}}
