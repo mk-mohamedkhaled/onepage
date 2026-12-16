@@ -1722,7 +1722,7 @@ html[lang=en] .lng{letter-spacing:0;font-family:"OP Tajawal","Tajawal",sans-seri
 .menu-f .lng-m{height:48px;min-width:64px;font-size:16px}
 @media (max-width:1100px){.hdr-a>.lng{height:36px;min-width:40px;padding:0 10px}}
 /* النسخة الإنجليزي: خط لاتيني هندسي مناسب للوجو، والعناوين أضيق شوية */
-html[lang=en]{--ff:"Plus Jakarta Sans","OP Tajawal","Segoe UI",system-ui,sans-serif}
+html[lang=en]{--ff:"Manrope","OP Tajawal","Segoe UI",system-ui,sans-serif}
 html[lang=en] :is(h1,h2,h3){letter-spacing:-.025em}
 html[lang=en] .scr-i b{font-size:1.6em;letter-spacing:-.02em}
 html[lang=en] :is(h1,h2,h3,h4){font-weight:800}
